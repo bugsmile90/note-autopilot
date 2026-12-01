@@ -30,7 +30,7 @@ note_time: "12:00"    # when note gets the day's post (Japan time). Since 2026-1
                       # popular note posts, ones published 12:00–14:00 had the most likes (median
                       # 270, against 216 for 09:00–11:00). The clock Worker starts a Publish run
                       # at 11:50 (it waits until 12:00) and 12:20.
-note_magazine: 中小企業のAI活用と業務改善   # every note post this tool makes goes into the
+note_magazine: ""        # every note post this tool makes goes into the
                       # magazine with this name (or key, m…), past ones too. note has no way for
                       # this tool to create one: make it once on note with exactly this name
                       # (until then, posts go out without a magazine). Empty: no magazine.
