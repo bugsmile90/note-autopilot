@@ -832,5 +832,45 @@
       "web_search_requests": 0
     },
     "cost_usd": 0.26
+  },
+  {
+    "date": "2026-12-02 12:00",
+    "pillar": "lessons",
+    "written_at": "2026-12-01T13:50:49.556Z",
+    "slug": "gitlab-backup-failure-restore-lesson",
+    "title": "バックアップが5つあったのに全滅…GitLabの公開反省文から学ぶ「戻せる」確認",
+    "service": "quality",
+    "status": "scheduled",
+    "fact_check_warnings": 0,
+    "file": "note-src/gitlab-backup-failure-restore-lesson.md",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "input_tokens": 50,
+      "output_tokens": 19863,
+      "cache_read_input_tokens": 142398,
+      "cache_creation_input_tokens": 100227,
+      "web_search_requests": 3
+    },
+    "cost_usd": 0.51
+  },
+  {
+    "date": "2026-12-03 12:00",
+    "pillar": "lessons",
+    "written_at": "2026-12-01T13:50:49.556Z",
+    "slug": "aws-s3-outage-small-command-lesson",
+    "title": "1行のコマンドが多くのネットサービスに影響した日。AWSの報告書に学ぶ「小さな作業の守り方」",
+    "service": "quality",
+    "status": "scheduled",
+    "fact_check_warnings": 1,
+    "file": "note-src/aws-s3-outage-small-command-lesson.md",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "input_tokens": 38,
+      "output_tokens": 15464,
+      "cache_read_input_tokens": 63586,
+      "cache_creation_input_tokens": 97218,
+      "web_search_requests": 3
+    },
+    "cost_usd": 0.44
   }
 ]
