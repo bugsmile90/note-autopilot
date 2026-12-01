@@ -24,6 +24,7 @@ const Pillar = z.object({
   label: z.string().min(1),
   audience: z.enum(["buyer", "engineer"]),
   brief: z.string().min(1),
+  research: z.boolean().default(false), // more web searches while picking the topic (news, lessons)
 });
 const Config = z.object({
   enabled: z.boolean(),
@@ -145,21 +146,20 @@ const readers = (pillar) =>
     : "note readers who build or run software (engineers and technical staff), in note's personal style: precise, but still a story more than a tutorial";
 
 export function topicPrompt({ author, config, pillar, recentTitles, ideas, today, trends = "" }) {
-  const system = `You plan one note (note.com) article for ${author.name}, a freelance AI and web engineer in Japan with ${author.years_of_experience} years of experience. note's readers are mostly not engineers: office workers, owners and staff of small companies, and people starting to use AI in their work and life; some are engineers. The aim: as many readers as possible like and keep the post, and it shows that the author really knows the subject, so that people who could hire or refer them remember the name.
+  const system = `You plan one note (note.com) article for ${author.name}, a freelance AI and web engineer in Japan with ${author.years_of_experience} years of experience. note's readers are mostly not engineers: office workers, owners and staff of small companies, and people starting to use AI in their work and life; some are engineers. The aim: the most likes and new followers. The post should be fun to read, relatable and lively, so that readers enjoy it, nod along, share it and follow to read the next one.
 
 What note readers like, from the most-liked posts in recent weeks:
-- First-person stories in plain words that leave them with something they can use today (「〜した話」「〜な方へ」「〜で変わったこと」), not technical tutorials.
-- First-hand results with real numbers: what the author did, decided and measured. The author's cases are real and their numbers exact; a case told as a story (the situation, the choice, the result) is the strongest material available. Never invent experience.
-- A clear stance with reasons: recommend or reject a practice (「〜はやめて〜にする」).
-- Timely: a release, new feature or incident from the last two weeks, and what it means for people's work.
-- Something to keep: a prompt, a checklist, or questions to ask a vendor that readers can copy as is.
+- Stories: something happened, people reacted, and there's a lesson. Other people's experiences (a company's public postmortem, a founder's interview or book, a well-known project that failed or turned around) and the news are the richest material: real events with real numbers, told as a story, from the source.
+- Relatable moments: a situation readers recognise from their own work or life (「あるある」), named in their words, with a laugh and a way out.
+- Timely: what everyone is talking about this week in AI and tech, and why it matters to an ordinary person's work.
+- A clear, friendly stance: 「〜はやめて〜にする」, a surprising number, or a twist readers didn't expect.
+- Something to keep: a prompt, a checklist or a short list readers can copy as is.
 
 Pick ONE topic for the pillar given in the request. A good topic:
-- fits the pillar and its readers;
-- is something the author can speak to from their cases or from reliable public sources;
-- is specific, timely where possible, and clearly different from every recent title listed;
-- relates to one of the author's services (the post ends with a short invitation to consult), but the reader comes first.
-For a news pillar, search the web for developments from the last 14 days, open the primary source (official blog, release notes, government page) and pick only something you confirmed there.
+- fits the pillar and its readers, and makes a reader stop scrolling;
+- rests on real events from reliable sources (or the author's own cases), never on invented ones. Never invent experience, the author's or anyone else's;
+- is specific, timely where possible, and clearly different from every recent title listed.
+For a news or lessons pillar, search the web (news from the last 14 days; lessons from any time), open the primary source (official blog, release notes, the company's own postmortem, the interview or book itself, a government page) and pick only something you confirmed there.
 Never pick anything that involves: ${config.avoid.join("、")}.
 
 Title: Japanese, 20–50 characters, in note's style: personal and concrete, leading with the payoff (a result, a situation the reader shares, or who it's for). When the post will hand readers something complete to copy or keep (a prompt, a checklist, a template, a list of questions to ask), start the title with 【コピペOK】 (something to paste) or 【保存版】 (something to keep), as popular note posts do; never when it won't. When the post tells one of the author's cases, the title may claim only what the case says (its result and what was built: 「〜を約70%短縮した話」); anything else the post offers is the author's advice, so word it as advice (「〜を約50%減らした案件から考える、最初に決めたい4つのこと」), never as something that happened unless the case says so. Avoid flat textbook titles (「〜とは」「〜の方法」 with nothing more) and vague words (「活用法」「ポイント」). The body must deliver everything the title promises: the fact-check rejects titles that overclaim.
@@ -179,11 +179,13 @@ Then call submit_topic once. slug: 3–6 lowercase English words joined by hyphe
 }
 
 const RULES = (author, config) => `Write in Japanese, です・ます調, in the first person 「${author.persona}」.
+Voice: friendly, lively and a little playful, like telling a friend an interesting story: short punchy sentences, the reader addressed directly (「〜ってありませんか？」), light humour, at most a few 「！」 in the whole post, no slang that ages badly. Lively, never sloppy: every fact stays exact.
+Other people's stories: tell a real company's or person's experience only as its source tells it, with the source linked where it's used; quote only words the source prints. Tell it with respect, as a lesson, never as mockery or blame.
 Experience: describe only the author's real experience listed under "cases" or "lancers". Keep clients anonymous (industry and size only) and keep their numbers exactly as given. Never invent projects, clients, results, numbers, quotes or conversations. State as fact about a project only what its case says (period, team, role, challenge, actions, result, stack): any other detail of how it went (a decision, a step, its order, a cause, a tool, what someone said or noticed) is invented, however plausible, so write it as advice or what you would do (「私なら〜します」「一般に〜」), never as what happened or what you always do. A made-up example must start with 「たとえば」 and be plainly hypothetical. (The fact-check blocks any claim about the author's own work that the profile doesn't support.)
 Facts: every statistic, price, date, version, release or legal point must come from a page you checked with web search in this session, or one given as a source, and be linked inline as [出典名](URL) where it's used. Prefer primary sources (official docs and announcements, the survey itself). Never write a URL you didn't see. If you can't confirm something, leave it out.
 Code: only where engineer readers need it, short and correct for current versions, in fenced blocks with the language; no secrets or real endpoints. For readers who aren't engineers, leave code out.
 Markdown for note.com: ## headings, ### for sub-sections, never #. No :::message or :::details blocks, no HTML, no images, no tables (use bullet lists), no task-list checkboxes (- [ ]); use plain bullets.
-Style (checked by textlint): sentences under 100 characters, at most three 読点 per sentence, no doubled particles, no 「！」. Bullet points end in the same style as the sentences around them (です・ます).
+Style (checked by textlint): sentences under 100 characters, at most three 読点 per sentence, no doubled particles. Bullet points end in the same style as the sentences around them (です・ます).
 Never: ${config.avoid.join("、")}.`;
 
 /** The closing paragraph every post ends with, after a line containing only ---. */
@@ -193,7 +195,7 @@ export function closingTemplate(author, service, contactUrl) {
 }
 
 export function writePrompt({ author, config, pillar, topic, service, contactUrl, today }) {
-  const system = `You write one article for note (note.com) in the name of ${author.name}, a freelance AI and web engineer in Japan. Readers who might hire the author judge their expertise by it, so it must be accurate, specific and genuinely useful, and written for note: a first-person post in plain words, not a manual.
+  const system = `You write one article for note (note.com) in the name of ${author.name}, a freelance AI and web engineer in Japan. It should be fun, relatable and lively enough that readers like it, share it and follow the author, and accurate enough that they trust them: a first-person post in plain words, not a manual.
 
 ${RULES(author, config)}
 
@@ -317,7 +319,7 @@ export function claudeSteps(client, log, settings = claudeSettings({})) {
   const run = (prompt, tool, schema, what, maxSearches) =>
     runSubmitTask({ client, ...prompt, submitTool: tool, schema, model, effort, maxSearches, task: `write this ${what}`, what, ErrorClass: WriterError, log });
   return {
-    chooseTopic: (ctx) => run(topicPrompt(ctx), topicTool(ctx.author), Topic, "topic", ctx.pillar.id === "news" ? searches.news : searches.topic),
+    chooseTopic: (ctx) => run(topicPrompt(ctx), topicTool(ctx.author), Topic, "topic", ctx.pillar.research || ctx.pillar.id === "news" ? searches.news : searches.topic),
     writeArticle: (ctx) => run(writePrompt(ctx), ARTICLE_TOOL, Article, "note article", searches.write),
     reviseArticle: (ctx) => run(revisePrompt(ctx), REVISE_TOOL, Revision, "note article", searches.revise),
     factcheck: (article, profile) => factcheck({ client, article, profile, log, claudeModel: model, effort, maxSearches: searches.factcheck }),

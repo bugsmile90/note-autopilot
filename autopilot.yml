@@ -35,55 +35,57 @@ note_magazine: ""        # every note post this tool makes goes into the
                       # this tool to create one: make it once on note with exactly this name
                       # (until then, posts go out without a magazine). Empty: no magazine.
 
-# What to write about. The writer rotates through these by weight, so roughly 3 in 11 posts are
-# stories from your own projects, 3 in 11 about small-business problems, 3 in 11 about AI and
-# software work and 2 in 11 about recent technology news. `audience` sets the reader: buyer =
-# note readers who aren't engineers (every technical word explained), engineer = note readers
-# who build or run software (still a first-person story more than a tutorial).
+# What to write about. The aim (since 2026-12-01): fun, relatable, lively posts that win likes
+# and followers. The writer rotates through these by weight, so roughly 4 in 11 posts are news,
+# 4 in 11 lessons from other people's real experiences, 2 in 11 relatable 「あるある」 and 1 in 11
+# stories from your own projects. `audience` sets the reader: buyer = note readers who aren't
+# engineers (every technical word explained), engineer = note readers who build or run software.
+# `research: true` gives the writer more web searches while it picks the topic.
 pillars:
-  - id: case-story
-    weight: 3
-    label: 案件の実録（自分の現場で起きた問題と、その解決）
-    audience: engineer
-    brief: >-
-      One of the author's real projects (cases), told as a first-hand story: the problem as it
-      looked at the start, what was considered and chosen and why, the result with the case's
-      exact numbers, and what someone facing the same problem should do first. Name the case in
-      `cases`. Only the case's facts count as experience: explain general technique as general
-      technique (with sources) or as a plainly hypothetical 「たとえば」 example, and never add
-      details the case doesn't give. Real numbers, real decisions and a clear lesson are what
-      readers like most, engineers and non-engineers alike.
-  - id: sme
-    weight: 3
-    label: 中小企業が抱える技術課題と、その解決策
-    audience: buyer
-    brief: >-
-      Owners and staff of small and medium-sized Japanese companies (5–300 people) with a
-      concrete problem software or AI can solve: manual data entry and Excel, inquiries,
-      old websites, systems nobody maintains, security worries, choosing a vendor, judging an
-      estimate. Explain the problem in their words, what the options are and what they cost
-      in time and money (only figures you can source), how to start small, and what to ask a
-      developer. No jargon without a one-line explanation.
-  - id: ai-software
-    weight: 3
-    label: AI・ソフトウェア開発の実践
-    audience: engineer
-    brief: >-
-      Engineers and technical staff: hands-on, accurate pieces about building with
-      generative AI (RAG, agents, LLM APIs, evaluation), web systems, WordPress/Shopify,
-      cloud, security and maintenance. Show real code or configuration, explain trade-offs and
-      failure modes, and say what you would do in production. Use current versions and APIs,
-      checked against official documentation.
   - id: news
-    weight: 2
-    label: 最新技術ニュースの解説
+    weight: 4
+    research: true
+    label: 話題のAI・ITニュースを、楽しくわかりやすく
     audience: buyer
     brief: >-
-      One significant development from the last 14 days in AI or software (a release, an
-      official announcement, a regulation, a major security incident), found with web search
-      and taken from the primary source. Say what happened, what it means for small and
-      medium-sized companies or their developers, and what to do (or not do) now. No rumours
-      or leaks; dates and names exactly as the primary source gives them.
+      The AI or tech story people are talking about from the last 14 days (a new feature or
+      release, a surprising survey, an official announcement, a big incident), found with web
+      search and taken from the primary source. Open with why it's interesting or surprising,
+      say plainly what happened, then what it changes for an ordinary person's work or life and
+      what to try (or not) now. Fun and easy to follow, never hype: no rumours or leaks, dates
+      and names exactly as the primary source gives them.
+  - id: lessons
+    weight: 4
+    research: true
+    label: あの人・あの会社の失敗談と教訓
+    audience: buyer
+    brief: >-
+      A real, publicly documented experience of another company or person, from any time: a
+      failure, a near miss, a surprising turnaround or a lesson someone shared (a company's own
+      postmortem or blog, a founder's interview or book, a well-reported project story). Tell
+      it as a story with the source linked (the situation, what went wrong or right, the
+      numbers the source gives), then the lesson and what readers can do with it in their own
+      work. Only what the source says; respectful, never mocking or blaming.
+  - id: aruaru
+    weight: 2
+    label: 仕事とAI・ITの「あるある」
+    audience: buyer
+    brief: >-
+      A situation almost every office worker knows (a meeting that should have been a chat,
+      the Excel file only one person understands, AI answers that sound right but aren't,
+      password chaos), described so readers laugh and nod, then a few simple ways out that
+      really work. Scenes are typical, not invented events: write them as 「〜ってありませんか？」
+      or as a plainly hypothetical 「たとえば」, never as something that happened to a real
+      person or to the author unless a case says so. Facts and numbers still need sources.
+  - id: case-story
+    weight: 1
+    label: 案件の実録（自分の現場で起きた問題と、その解決）
+    audience: buyer
+    brief: >-
+      One of the author's real projects (cases), told as a lively first-hand story: the
+      problem as it looked at the start, what was chosen and why, the result with the case's
+      exact numbers, and the lesson. Name the case in `cases`. Only the case's facts count as
+      experience; never add details the case doesn't give.
 
 # Never write about these.
 avoid:
