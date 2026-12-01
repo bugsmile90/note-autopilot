@@ -9,9 +9,9 @@ GitHub に「ワークフローを今すぐ実行して」と頼みます（手�
 
 | 時刻（日本時間） | 始めるもの |
 |---|---|
-| 04:13 | Write articles（次の記事と Qiita 記事を書く） |
+| 04:13 | Write articles（次の note 記事を書く） |
 | 06:13 | Write articles（2回目。まだ書けていないものだけ） |
-| 08:50 | Publish articles（09:00 まで待ってから Qiita・Bluesky に投稿。Zenn は 09:00 に自動で公開） |
+| 08:50 | Publish articles（いまは投稿するものがなく、すぐ終わる） |
 | 11:50 | Publish articles（12:00 まで待ってから note に投稿。autopilot.yml の note_time） |
 | 12:20 | Publish articles（取りこぼしがあれば投稿） |
 
@@ -30,7 +30,7 @@ Cloudflare の無料プランでは、Cron Trigger はアカウント全体で5�
 1. GitHub にログインした状態で <https://github.com/settings/personal-access-tokens/new> を開く
 2. **Token name**: `takumi-clock`
 3. **Expiration**: 選べるいちばん長い期間（期限が切れたら作り直して手順 2 をもう一度）
-4. **Repository access**: **Only select repositories** → `codemonkey0612/codemonkey0612.github.io`
+4. **Repository access**: **Only select repositories** → `bugsmile90/note-autopilot`
 5. **Permissions** → **Repository permissions** → **Actions**: **Read and write**
    （Metadata: Read-only は自動で付きます。ほかは何も付けない）
 6. **Generate token** を押して、表示されたトークンをコピー
@@ -73,7 +73,7 @@ preview_urls = false
 [triggers]
 crons = ["* * * * *"]
 [vars]
-REPO = "codemonkey0612/codemonkey0612.github.io"
+REPO = "bugsmile90/note-autopilot"
 SELF_TEST = "site.yml"
 EOF
 npx wrangler@4.154.0 deploy -c wrangler.selftest.toml

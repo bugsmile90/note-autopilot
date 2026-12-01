@@ -21,7 +21,7 @@ crons = [
 # 09:20 catch-up; now a missed 09:00 post goes out with the 12:00 run instead.
 
 [vars]
-REPO = "codemonkey0612/codemonkey0612.github.io"
+REPO = "bugsmile90/note-autopilot"
 
 [observability]
 enabled = true
