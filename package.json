@@ -4,17 +4,15 @@
   "scripts": {
     "new": "node scripts/new.mjs",
     "check": "node scripts/check.mjs",
-    "lint": "textlint",
+    "lint": "textlint notes/*.md note-src/*.md site/services/*.md site/about.md",
     "validate": "node scripts/validate.mjs",
     "factcheck": "node scripts/factcheck.mjs",
     "note": "node scripts/note-export.mjs",
     "note:draft": "node scripts/note-draft.mjs",
     "note:covers": "node scripts/note-covers.mjs",
     "schedule": "node scripts/schedule.mjs",
-    "crosspost": "node scripts/crosspost.mjs",
+    "release": "node scripts/note-release.mjs",
     "autowrite": "node scripts/autowrite.mjs",
-    "preview:zenn": "zenn preview",
-    "preview:qiita": "qiita preview",
     "test": "node --test 'test/*.test.mjs'",
     "site": "node scripts/site.mjs",
     "site:preview": "node scripts/site.mjs --serve",
@@ -24,14 +22,13 @@
   "type": "module",
   "private": true,
   "devDependencies": {
-    "@qiita/qiita-cli": "^1.12.0",
     "esbuild": "^0.25.12",
+    "image-size": "^2.1.0",
     "textlint": "^15.8.0",
     "textlint-filter-rule-comments": "^1.3.0",
     "textlint-rule-preset-ja-technical-writing": "^12.0.2",
     "textlint-rule-prh": "^6.1.1",
-    "three": "^0.187.0",
-    "zenn-cli": "^0.5.14"
+    "three": "^0.187.0"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.6.0",

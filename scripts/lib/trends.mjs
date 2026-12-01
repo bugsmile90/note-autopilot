@@ -1,8 +1,8 @@
-// What readers are liking right now: the most-liked recent articles on Zenn, Qiita and note,
-// as a short digest the topic step reads (topicPrompt in writer-core.mjs), so each morning's
-// topic and title are planned against what is actually being liked, not a guess.
-// Public data only: Zenn's article API, Qiita's API v2, and note's public hashtag page (note's
-// robots.txt disallows /api/ for crawlers, so its API isn't used). Nothing about the author is
+// What note readers are liking right now: the most-liked recent posts on note, as a short digest
+// the topic step reads (topicPrompt in writer-core.mjs), so each day's topic and title are
+// planned against what is actually being liked, not a guess.
+// Public data only: note's public hashtag page (note's robots.txt disallows /api/ for crawlers,
+// so its API isn't used). Nothing about the author is
 // sent. Each source is fetched once per run; one that fails is left out and the writer carries on.
 
 const HEADERS = { "user-agent": "Mozilla/5.0 (compatible; writing-trends/1.0)", accept: "application/json, text/html" };
@@ -17,30 +17,6 @@ async function get(fetchImpl, url, as) {
 
 // Other people's titles go into a prompt: one line each, no markup that could pass for instructions.
 const clean = (s) => String(s ?? "").replace(/\s+/g, " ").replace(/[<>`]/g, "").trim().slice(0, 100);
-
-/** Zenn: the most-liked tech articles of the past week. */
-export async function zennTrending(fetchImpl = globalThis.fetch, n = 12) {
-  const j = await get(fetchImpl, "https://zenn.dev/api/articles?order=weekly&article_type=tech&count=100", "json");
-  return (j.articles ?? [])
-    .filter((a) => typeof a.liked_count === "number" && a.title)
-    .sort((a, b) => b.liked_count - a.liked_count)
-    .slice(0, n)
-    .map((a) => ({ likes: a.liked_count, title: clean(a.title) }));
-}
-
-/** Qiita: the most-liked articles created in the past 14 days (with their tags, e.g. #ポエム). */
-export async function qiitaTrending(fetchImpl = globalThis.fetch, now = new Date(), n = 12) {
-  // 14 days back, as a Japan-time date (Qiita's dates are Japan time).
-  const since = new Date(now.getTime() + 9 * 3_600_000 - 14 * DAY_MS).toISOString().slice(0, 10);
-  const query = encodeURIComponent(`created:>=${since} stocks:>=20`);
-  const j = await get(fetchImpl, `https://qiita.com/api/v2/items?query=${query}&per_page=100`, "json");
-  if (!Array.isArray(j)) throw new Error("unexpected response");
-  return j
-    .filter((a) => typeof a.likes_count === "number" && a.title)
-    .sort((a, b) => b.likes_count - a.likes_count)
-    .slice(0, n)
-    .map((a) => ({ likes: a.likes_count, title: clean(a.title), tags: (a.tags ?? []).map((t) => clean(t.name)).filter(Boolean) }));
-}
 
 /**
  * The notes embedded in a note.com page (Next.js flight data): each is the innermost JSON object
@@ -93,8 +69,6 @@ const line = (x) => `- ${x.likes} likes · ${x.title}${x.tags?.length ? ` (${x.t
 /** The digest for the topic step: one titled list per source that answered; "" if none did. */
 export async function trendDigest({ fetchImpl = globalThis.fetch, now = new Date(), log = () => {} } = {}) {
   const sources = [
-    ["Zenn: the most-liked tech articles of the past week (readers: engineers)", () => zennTrending(fetchImpl)],
-    ["Qiita: the most-liked articles of the past 14 days (readers: engineers)", () => qiitaTrending(fetchImpl, now)],
     ["note: the most-liked free #生成AI posts of the past 30 days (readers: mostly non-engineers)", () => noteTrending(fetchImpl, now)],
   ];
   const parts = [];

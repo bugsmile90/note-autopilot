@@ -34,9 +34,10 @@ test("the writer starts well before 09:00 JST; Publish starts just before and wa
   assert.ok(Object.keys(JOBS).length <= 5, "Cloudflare's free plan: at most 5 Cron Triggers per account");
 });
 
-test("the Publish workflow only passes a well-formed time to crosspost", () => {
-  const step = workflow("publish.yml").jobs.publish_articles.steps.find((s) => s.name === "Copy due Zenn articles to Qiita and note");
-  assert.match(step.env.AT, /github\.event_name == 'schedule' && '09:00' \|\| inputs\.at/);
+test("the Publish workflow only passes a well-formed time to the note release", () => {
+  const step = workflow("publish.yml").jobs.publish_articles.steps.find((s) => s.name === "Release the note articles that are due");
+  assert.match(step.env.AT, /github\.event_name == 'schedule' && steps\.settings\.outputs\.note_time \|\| inputs\.at/);
+  assert.match(step.run, /note-release\.mjs --at "\$AT"/);
   assert.match(step.run, /\^\[0-2\]\[0-9\]:\[0-5\]\[0-9\]\$/);
   assert.doesNotMatch(step.run, /\$\{\{/, "no expression inside the shell command");
 });

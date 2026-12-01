@@ -1,16 +1,13 @@
-# Writes the next articles on its own (scripts/autowrite.mjs; settings in autopilot.yml).
+# Writes the next note posts on its own (scripts/autowrite.mjs; settings in autopilot.yml).
 # Every morning (started on time at 04:13 and 06:13 JST by the Cloudflare Worker in clock/;
 # GitHub's own schedule below is a fallback, since it starts runs late or drops them; a later try
 # only does what's still open, within the day's budget), and whenever autopilot.yml changes, it
-# fills the open mornings:
-# picks a topic, researches it, writes and checks the article and schedules it for 09:00, one
-# for every morning. Every few days (Zenn's posting limit; autopilot.yml zenn.every_days) the
-# article goes to Zenn (articles/), otherwise it stays in off-zenn/. With `qiita: daily` and
-# `note_version: true` each morning's article also gets its own Qiita article (qiita/<slug>.md)
-# and note article (note-src/<slug>.md), which the Publish workflow posts at 09:00.
+# fills the open days: picks a topic, researches it, writes and checks a note article
+# (note-src/<slug>.md) and schedules it for note_time, one for every day. The Publish workflow
+# puts it on note then.
 # mode: auto commits to main; mode: review opens a pull request instead (merge to publish).
-# Needs the ANTHROPIC_API_KEY secret. A morning that couldn't be filled fails the run, so
-# GitHub emails you; the failed draft is kept unpublished in off-zenn/ to look at.
+# Needs the ANTHROPIC_API_KEY secret. A day that couldn't be filled fails the run, so GitHub
+# emails you; the failed article is kept in note-src/ with status: failed to look at.
 name: Write articles
 
 on:
@@ -53,11 +50,11 @@ jobs:
 
       - run: npm ci
 
-      - name: Write the next articles
+      - name: Write the next note posts
         id: write
         run: node scripts/autowrite.mjs
 
-      # Runs even when a morning failed, so the run history and the failed draft are kept.
+      # Runs even when a day failed, so the run history and the failed article are kept.
       - name: Publish (mode auto) or open a pull request (mode review)
         if: always() && steps.write.outputs.changed == 'true'
         env:
@@ -66,27 +63,21 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          names="$(git status --porcelain -uall -- articles off-zenn | awk '{print $NF}' | xargs -rn1 basename | sort -u | tr '\n' ' ')"
+          names="$(git status --porcelain -uall -- note-src | awk '{print $NF}' | xargs -rn1 basename | sort -u | tr '\n' ' ')"
           if [ "$MODE" = "review" ]; then
             branch="autopilot/$(date -u +%Y%m%d-%H%M)"
             git switch -c "$branch"
-            git add articles
-            if [ -d qiita ]; then git add qiita; fi
-            if [ -d note-src ]; then git add note-src; fi
-            if [ -d off-zenn ]; then git add off-zenn; fi
+            git add note-src
             git commit -m "Autopilot: ${names}"
             git push origin "$branch"
             gh pr create --base main --head "$branch" --title "Autopilot: ${names}" \
-              --body "Written and checked by the autopilot; see the Write articles run for the checks. Merge to publish at the scheduled morning, or close to drop it."
+              --body "Written and checked by the autopilot; see the Write articles run for the checks. Merge to post it on note at its time, or close to drop it."
             git switch main
             git add autopilot
             git commit -m "Autopilot: record run (in review)"
           else
-            git add articles autopilot
-            if [ -d qiita ]; then git add qiita; fi
-            if [ -d note-src ]; then git add note-src; fi
-            if [ -d off-zenn ]; then git add off-zenn; fi
-            git commit -m "Autopilot: ${names:-Qiita and note articles}"
+            git add note-src autopilot
+            git commit -m "Autopilot: ${names:-record run}"
           fi
           git pull --rebase origin main
           git push origin HEAD:main

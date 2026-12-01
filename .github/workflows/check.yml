@@ -1,5 +1,5 @@
-# Runs on every pull request that touches an article or the site:
-# tests and a site build, then for changed articles
+# Runs on every pull request that touches a note post or the site:
+# tests and a site build, then for changed note posts (notes/ and the writer's note-src/)
 # textlint (style) → validate (front matter, call to action, sources) → fact-check (Claude).
 # Make "check" a required status check on main so nothing publishes unchecked.
 name: Check articles
@@ -7,9 +7,8 @@ name: Check articles
 on:
   pull_request:
     paths:
-      - "articles/**"
-      - "public/**"
       - "notes/**"
+      - "note-src/**"
       - "site/**"
       - "profile.yml"
       - ".textlintrc.json"
@@ -55,7 +54,7 @@ jobs:
         env:
           BASE_REF: ${{ github.base_ref }}
         run: |
-          files=$(git diff --name-only --diff-filter=AM "origin/${BASE_REF}...HEAD" -- 'articles/*.md' 'public/*.md' 'notes/*.md' | tr '\n' ' ')
+          files=$(git diff --name-only --diff-filter=AM "origin/${BASE_REF}...HEAD" -- 'notes/*.md' 'note-src/*.md' | tr '\n' ' ')
           echo "files=${files}" >> "$GITHUB_OUTPUT"
           echo "Changed: ${files:-none}"
 

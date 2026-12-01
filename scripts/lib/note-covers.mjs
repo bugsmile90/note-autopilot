@@ -1,6 +1,6 @@
 // note header images from your Lancers package images (notes/covers/covers.yml): loading the
 // list and picking the best one for an article. scripts/note-covers.mjs renders the images;
-// scripts/crosspost.mjs uses them.
+// scripts/note-release.mjs uses them.
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";

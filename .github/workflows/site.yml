@@ -1,7 +1,7 @@
-# Builds the hub site (profile.yml + site/ + published articles) and deploys it
-# to GitHub Pages. One-time setup: Settings → Pages → Source: "GitHub Actions".
-# Also runs after "Publish articles" so new Qiita posts get listed once Qiita
-# has assigned their ids.
+# Builds the hub site (profile.yml + site/ + published articles: your note posts, and the
+# Zenn and Qiita articles already published, kept in articles/ and public/ as an archive) and
+# deploys it to GitHub Pages. One-time setup: Settings → Pages → Source: "GitHub Actions".
+# Also runs after "Publish articles" so new note posts get listed once note has their link.
 name: Site
 
 on:
