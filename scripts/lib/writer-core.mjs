@@ -131,6 +131,7 @@ export function authorContext(profile) {
     title: profile.title,
     years_of_experience: careerYears(profile.facts?.career_start),
     persona: profile.persona ?? "私",
+    promote: profile.note_call_to_action !== false,
     work_style: profile.facts?.work_style,
     lancers: profile.lancers && { rank: profile.lancers.rank, reviews: profile.lancers.reviews, repeat_clients: profile.lancers.repeat_clients },
     certifications: (profile.certifications ?? []).map((c) => c.name),
@@ -199,8 +200,11 @@ export function writePrompt({ author, config, pillar, topic, service, contactUrl
 
 ${RULES(author, config)}
 
-Shape: open with a hook in 2–4 sentences (a familiar situation, a result, or the reader's question): note shows only the first lines in its feed. Then the story or reasoning (for one of the author's cases: the situation, what was considered and chosen, and why), the sections of the outline with two to four concrete takeaways or steps, the pitfalls, and a short まとめ in the author's own voice. Where it helps, give readers something to use as is (a short prompt, a checklist, questions to ask a vendor) in a bullet list. Short paragraphs: most readers are on phones. 2,500–5,000 characters. Don't repeat the title as a heading. The post must stand on its own: don't advertise in the body. The only mention of the author's services is the closing paragraph, after a line containing only --- at the very end, in this form:
-${closingTemplate(author, service, contactUrl)}
+Shape: open with a hook in 2–4 sentences (a familiar situation, a result, or the reader's question): note shows only the first lines in its feed. Then the story or reasoning (for one of the author's cases: the situation, what was considered and chosen, and why), the sections of the outline with two to four concrete takeaways or steps, the pitfalls, and a short まとめ in the author's own voice. Where it helps, give readers something to use as is (a short prompt, a checklist, questions to ask a vendor) in a bullet list. Short paragraphs: most readers are on phones. 2,500–5,000 characters. Don't repeat the title as a heading. The post must stand on its own: don't advertise in the body. ${
+    author.promote
+      ? `The only mention of the author's services is the closing paragraph, after a line containing only --- at the very end, in this form:\n${closingTemplate(author, service, contactUrl)}`
+      : "Don't mention the author's services, site or Lancers anywhere, and don't link to them. End with the まとめ, then one short friendly line inviting readers to follow for more posts like this (no links)."
+  }
 
 When it's finished, call submit_article once with the whole article body.`;
   const cases = author.cases.filter((c) => topic.cases.includes(c.id));
@@ -215,7 +219,7 @@ When it's finished, call submit_article once with the whole article body.`;
 }
 
 export function revisePrompt({ author, config, title, body, problems, today }) {
-  const system = `You fix a Japanese note article that automated checks flagged before publication. Fix every problem listed and keep everything else as it is: structure, voice, length and the closing paragraph with its links. For a fact that is wrong or unsourced: search the web, correct it and link the source inline, or remove the claim. Never add new unsourced facts or invented experience.
+  const system = `You fix a Japanese note article that automated checks flagged before publication. Fix every problem listed and keep everything else as it is: structure, voice, length and the ending (with the closing paragraph and its links, if there is one). For a fact that is wrong or unsourced: search the web, correct it and link the source inline, or remove the claim. Never add new unsourced facts or invented experience.
 
 ${RULES(author, config)}
 
@@ -278,7 +282,7 @@ export const ARTICLE_TOOL = {
     additionalProperties: false,
     required: ["body"],
     properties: {
-      body: str("The whole article in Markdown, without the title heading or front matter, ending with --- and the closing paragraph."),
+      body: str("The whole article in Markdown, without the title heading or front matter, ending as the instructions say."),
     },
   },
 };

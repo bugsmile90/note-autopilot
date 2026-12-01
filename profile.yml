@@ -353,6 +353,10 @@ services:
     name: 不具合調査・コードレビュー・セキュリティ診断
     summary: 引き継いだシステムの不具合を原因から調べて直し、コードとセキュリティの問題点を報告します。
 
+# note posts end with a paragraph advertising your services (a link to your site and Lancers).
+# false: no advert; posts end with their まとめ and a short invitation to follow.
+note_call_to_action: false
+
 platforms:
   zenn: takumiengineer   # https://zenn.dev/takumiengineer
   qiita: takumi_engineer # https://qiita.com/takumi_engineer

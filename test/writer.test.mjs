@@ -98,6 +98,14 @@ test("the note prompt is for note's readers, never invents experience, and ends 
   assert.doesNotMatch(system, /Zenn|Qiita/);
 });
 
+test("profile.yml note_call_to_action: false leaves the advert out of the prompt", () => {
+  const author = authorContext({ ...profile, note_call_to_action: false });
+  const { system } = writePrompt({ author, config, pillar: config.pillars[0], topic: TOPIC, service: author.services[0], contactUrl: profile.contact_url, today: "2026-11-10" });
+  assert.doesNotMatch(system, /ランサーズで相談する|お仕事としてお受けしています/);
+  assert.match(system, /Don't mention the author's services/);
+  assert.match(system, /inviting readers to follow/);
+});
+
 const BODY = (extra = "") =>
   `${"中小企業の問い合わせ対応について、現場で使える進め方を説明します。".repeat(30)}${extra}\n\n---\n\n私は「AIチャットボット・社内文書検索（RAG）」をお仕事としてお受けしています。\n→ [AIチャットボット・社内文書検索（RAG）について](https://codemonkey0612.github.io/services/ai-chatbot/) ／ [ランサーズで相談する](https://www.lancers.jp/profile/navi_work/contact_light)\n`;
 const usage = { input_tokens: 1000, output_tokens: 500, cache_read_input_tokens: 0, cache_creation_input_tokens: 0, web_search_requests: 2 };

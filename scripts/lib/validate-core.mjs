@@ -102,10 +102,11 @@ export function validateArticle(article, profile) {
   // Every published post should lead readers to a service page or contact form, except on
   // Qiita: it doesn't want promotional posts (its spam monitoring hid one that ended with
   // these links), so Qiita articles leave them out and the link lives in your Qiita profile.
+  // profile.yml `note_call_to_action: false` turns it off for note too.
   if (ready) {
     const todos = todosFor(profile, article.platform);
     if (todos.length) out.error(`profile.yml still has TODO values: ${todos.join(", ")}`);
-    else if (article.platform !== "qiita" && !allLinks.some((u) => ownOrigins.has(origin(u))))
+    else if (article.platform !== "qiita" && !(article.platform === "note" && profile.note_call_to_action === false) && !allLinks.some((u) => ownOrigins.has(origin(u))))
       out.error(`no link to your site (${profile.site_url}): add a call to action that points to a service page or ${profile.contact_url}`);
   }
 

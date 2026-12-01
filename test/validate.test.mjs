@@ -60,6 +60,8 @@ test("publish-ready posts must link back to your site", () => {
   assert.deepEqual(draft.errors, [], "drafts may skip the call to action");
   const onQiita = validateArticle(qiita({}, "本文だけ"), profile);
   assert.doesNotMatch(onQiita.errors.join(), /no link to your site/, "Qiita articles leave the promotional links out");
+  const noAdvert = validateArticle(note({}, "本文だけ"), { ...profile, note_call_to_action: false });
+  assert.doesNotMatch(noAdvert.errors.join(), /no link to your site/, "note_call_to_action: false drops the advert");
 });
 
 test("statistics need an outside source", () => {
