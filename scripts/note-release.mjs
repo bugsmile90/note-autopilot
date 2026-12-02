@@ -7,15 +7,14 @@
 //
 // Each post carries a hidden marker line; a note post you wrote yourself (no marker) is never
 // overwritten. Editing note-src/<slug>.md updates the post until it's public on note; after
-// that, edit notes/<slug>.md itself. The post gets the Lancers package image that fits it best
-// as its header image (see notes/covers/covers.yml), unless you put notes/<slug>.jpg or .png.
+// that, edit notes/<slug>.md itself. Its header image is yours: put notes/<slug>.jpg or .png
+// (1280×670) before note_time; without one the post goes out with no header image.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
 import YAML from "yaml";
 import { loadProfile, rel, ROOT } from "./lib/common.mjs";
-import { chooseCover, coverPath, coverUsage, loadCovers } from "./lib/note-covers.mjs";
 import { imageBase, jstDay, NOTE_SRC_DIR, NOTE_TIME, noteSources, publishedAt, zennToNote } from "./lib/schedule.mjs";
 
 // The hidden first line of every post this tool makes. Posts made before 2026-12-01 name the
@@ -104,17 +103,11 @@ if (fileURLToPath(import.meta.url) === path.resolve(process.argv[1] ?? "")) {
   }
   const autopilot = path.join(ROOT, "autopilot.yml");
   const settings = fs.existsSync(autopilot) ? (YAML.parse(fs.readFileSync(autopilot, "utf8")) ?? {}) : {};
-  const covers = loadCovers();
-  const used = coverUsage();
+  // Header images are your own only (notes/<slug>.png or .jpg): the old image library in
+  // notes/covers/ is no longer used for new posts (2026-12-02). No image: posted without one.
   const results = releaseNotes({
     profile: loadProfile(),
     noteTime: /^[0-2]\d:[0-5]\d$/.test(String(settings.note_time ?? "")) ? String(settings.note_time) : NOTE_TIME,
-    cover: ({ title, topics }) => {
-      const pick = chooseCover(covers, { title, topics, used });
-      if (!pick) return null;
-      used[coverPath(pick)] = (used[coverPath(pick)] ?? 0) + 1;
-      return coverPath(pick);
-    },
   });
   for (const r of results) if (r.action !== "unchanged") console.log(`note-release: ${r.action} ${r.file}${r.reason ? ` — ${r.reason}` : ""}`);
   if (!results.some((r) => r.action !== "unchanged")) console.log("note-release: nothing new is due");
