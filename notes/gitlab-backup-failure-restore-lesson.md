@@ -11,7 +11,7 @@ url: https://note.com/yumeme_/n/n884061a3741b
 cover: covers/yume-01.jpg
 note_id: "194633042"
 note_key: n884061a3741b
-note_hash: c5ce29b08c0f
+note_hash: b515cc872b91
 ---
 <!-- written by the autopilot: edit note-src/gitlab-backup-failure-restore-lesson.md, not this post -->
 バックアップは取っているから大丈夫。そう思っている会社は多いはずです。
