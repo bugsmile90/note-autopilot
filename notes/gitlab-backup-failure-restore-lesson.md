@@ -8,7 +8,7 @@ hashtags:
   - DX
   - 中小企業
 url: https://note.com/yumeme_/n/n884061a3741b
-cover: covers/mascot-23.jpg
+cover: covers/yume-01.jpg
 note_id: "194633042"
 note_key: n884061a3741b
 note_hash: c5ce29b08c0f

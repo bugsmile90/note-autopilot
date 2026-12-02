@@ -7,11 +7,12 @@
 //
 // Each post carries a hidden marker line; a note post you wrote yourself (no marker) is never
 // overwritten. Editing note-src/<slug>.md updates the post until it's public on note; after
-// that, edit notes/<slug>.md itself. Its header image is yours: put notes/<slug>.jpg or .png
-// (1280×670) before note_time; without one the post goes out with no header image.
+// that, edit notes/<slug>.md itself. Its header image comes from your library
+// (notes/covers/covers.yml), unless note-src/<slug>.md sets `cover:` or you put notes/<slug>.jpg or .png.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { chooseCover, coverPath, coverUsage, loadCovers } from "./lib/note-covers.mjs";
 import matter from "gray-matter";
 import YAML from "yaml";
 import { loadProfile, rel, ROOT } from "./lib/common.mjs";
@@ -52,10 +53,11 @@ function release(a, { root, base, cover }) {
   const fm = { title, status: "ready", hashtags: withBigHashtag(tags, `${title} ${tags.join(" ")} ${a.content}`) };
   for (const k of ["cover", "note_id", "note_key", "note_hash"]) if (old?.data[k] != null) fm[k] = old.data[k];
   fm.url = null;
-  // Your own header image (notes/<slug>.png or .jpg, 1280×670) wins; otherwise the package
-  // image that fits the post best (notes/covers/covers.yml).
+  // Your own header image (notes/<slug>.png or .jpg, 1280×670) wins, then a `cover:` you set in
+  // note-src/<slug>.md (say covers/yume-02.jpg); otherwise the library image that fits best.
   const own = ["png", "jpg", "jpeg"].map((ext) => path.join(root, "notes", `${a.slug}.${ext}`)).find((f) => fs.existsSync(f));
   if (own) fm.cover = path.basename(own);
+  else if (typeof a.data.cover === "string" && a.data.cover) fm.cover = a.data.cover;
   else if (!fm.cover && cover) {
     const chosen = cover({ title, topics: tags });
     if (chosen) fm.cover = chosen;
@@ -103,11 +105,19 @@ if (fileURLToPath(import.meta.url) === path.resolve(process.argv[1] ?? "")) {
   }
   const autopilot = path.join(ROOT, "autopilot.yml");
   const settings = fs.existsSync(autopilot) ? (YAML.parse(fs.readFileSync(autopilot, "utf8")) ?? {}) : {};
-  // Header images are your own only (notes/<slug>.png or .jpg): the old image library in
-  // notes/covers/ is no longer used for new posts (2026-12-02). No image: posted without one.
+  // The image library in notes/covers/covers.yml (since 2026-12-02 your 60 yume-NN images):
+  // least used first, then the best keyword match.
+  const covers = loadCovers();
+  const used = coverUsage();
   const results = releaseNotes({
     profile: loadProfile(),
     noteTime: /^[0-2]\d:[0-5]\d$/.test(String(settings.note_time ?? "")) ? String(settings.note_time) : NOTE_TIME,
+    cover: ({ title, topics }) => {
+      const pick = chooseCover(covers, { title, topics, used });
+      if (!pick) return null;
+      used[coverPath(pick)] = (used[coverPath(pick)] ?? 0) + 1;
+      return coverPath(pick);
+    },
   });
   for (const r of results) if (r.action !== "unchanged") console.log(`note-release: ${r.action} ${r.file}${r.reason ? ` — ${r.reason}` : ""}`);
   if (!results.some((r) => r.action !== "unchanged")) console.log("note-release: nothing new is due");

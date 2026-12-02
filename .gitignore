@@ -10,3 +10,6 @@ factcheck-report.*
 
 # The pipeline guide stays on this computer only (removed from GitHub on 2026-11-12)
 /README.md
+
+# ChatGPT originals of the note header images (rendered copies are in notes/covers/)
+cover images/

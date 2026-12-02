@@ -1,521 +1,310 @@
-# note header images (見出し画像, 1280×670): the mascot series, 85 images made with ChatGPT
-# from ../note-covers/prompts.md (01–30 on 2026-11-25, 31–85 on 2026-11-26; one theme each, the
-# same navy-and-gold robot craftsman). Until 2026-11-25 these were the Lancers package images;
-# those files stay in this folder because earlier note posts use them, but they're no longer offered.
+# note header images (見出し画像, 1280×670) for note.com/yumeme_: 60 images made with ChatGPT
+# on 2026-12-02 from ../../note-cover-prompts.md (prompt cNN → yume-NN; `original` is ChatGPT's file
+# name in the local, uncommitted "cover images/" folder). Same style throughout, with a small yellow
+# paper bird hidden in each one.
 #
-# scripts/note-covers.mjs renders notes/covers/<id>.jpg from `original`:
-#   npm run note:covers -- --from ../note-covers
-# scripts/crosspost.mjs gives each new note post an image: first the ones used least so far (so
-# all 30 are used before any repeats), and among those the one whose keywords best match the
-# article (a keyword equal to one of its topics counts 3, one in its title 2). Your own
-# notes/<slug>.png or .jpg always wins.
-
-- id: mascot-01
-  theme: 社内文書RAG・検索
-  original: "01.png"
-  y: 0.5
-  keywords: [rag, "検索", "文書", "社内文書", "ナレッジ"]
-
-- id: mascot-02
-  theme: AIチャットボット・問い合わせ対応
-  original: "02.png"
-  y: 0.5
-  keywords: [chatbot, "チャットボット", "問い合わせ", faq, "自動応答"]
-
-- id: mascot-03
-  theme: 「分からない」と言えるAI・誤回答対策
-  original: "03.png"
-  y: 0.5
-  keywords: ["ハルシネーション", "誤回答", "根拠", "参照元", abstain]
-
-- id: mascot-04
-  theme: RAGの評価・回答テスト
-  original: "04.png"
-  y: 0.5
-  keywords: [evaluation, test, "テスト", "評価", "回答テスト"]
-
-- id: mascot-05
-  theme: マルチテナント・データ分離
-  original: "05.png"
-  y: 0.5
-  keywords: ["マルチテナント", tenant, rls, "分離", "情報漏えい"]
-
-- id: mascot-06
-  theme: 脆弱性・セキュリティ更新
-  original: "06.png"
-  y: 0.5
-  keywords: [security, vulnerability, "脆弱性", "パッチ", "セキュリティ", php, nginx]
-
-- id: mascot-07
-  theme: 認証・認可・権限管理
-  original: "07.png"
-  y: 0.5
-  keywords: [oauth, rbac, "認証", "認可", "権限", "ログイン"]
-
-- id: mascot-08
-  theme: Excel転記・集計の自動化
-  original: "08.png"
-  y: 0.5
-  keywords: [excel, "転記", "集計", "自動化", "スプレッドシート", "手作業"]
-
-- id: mascot-09
-  theme: 一覧画面・状況の見える化
-  original: "09.png"
-  y: 0.5
-  keywords: [dashboard, "一覧", "状況確認", "管理表", "見える化"]
-
-- id: mascot-10
-  theme: 配送・物流管理
-  original: "10.png"
-  y: 0.5
-  keywords: [logistics, "配送", "物流", "地図", "運行管理"]
-
-- id: mascot-11
-  theme: 生産管理・製造現場
-  original: "11.png"
-  y: 0.5
-  keywords: [manufacturing, "生産管理", "製造", "工程", "進捗"]
-
-- id: mascot-12
-  theme: 在庫・EC連携
-  original: "12.png"
-  y: 0.5
-  keywords: [inventory, "在庫", "同期", "ネットショップ", "複数チャネル"]
-
-- id: mascot-13
-  theme: WordPressサイト移行・リニューアル
-  original: "13.png"
-  y: 0.5
-  keywords: [wordpress, "移行", "サイト", "リニューアル", web]
-
-- id: mascot-14
-  theme: ECサイト構築
-  original: "14.png"
-  y: 0.5
-  keywords: [shopify, ec, "ネットショップ", "通販", "ecサイト"]
-
-- id: mascot-15
-  theme: 引き継ぎ・レガシーシステム
-  original: "15.png"
-  y: 0.5
-  keywords: [legacy, "引き継ぎ", "前任者", "保守", "レガシー"]
-
-- id: mascot-16
-  theme: 見積もり・発注の判断
-  original: "16.png"
-  y: 0.5
-  keywords: [estimate, "見積もり", "発注", "費用", "予算", "外注"]
-
-- id: mascot-17
-  theme: クラウド・インフラ
-  original: "17.png"
-  y: 0.5
-  keywords: [cloud, aws, azure, gcp, "クラウド", "インフラ"]
-
-- id: mascot-18
-  theme: コードレビュー・テスト品質
-  original: "18.png"
-  y: 0.5
-  keywords: [test, "テスト", "レビュー", "品質", "バグ", mutation]
-
-- id: mascot-19
-  theme: データ分析・可視化
-  original: "19.png"
-  y: 0.5
-  keywords: [data, "分析", "グラフ", "可視化", "データ"]
-
-- id: mascot-20
-  theme: AIエージェント・業務の自動化
-  original: "20.png"
-  y: 0.5
-  keywords: [agent, "エージェント", "自動化", "ワークフロー", mcp]
-
-- id: mascot-21
-  theme: ChatGPT・プロンプト活用術
-  original: "21.png"
-  y: 0.5
-  keywords: [chatgpt, prompt, "プロンプト", "活用", "生成AI", "コツ"]
-
-- id: mascot-22
-  theme: 時短・業務改善
-  original: "22.png"
-  y: 0.5
-  keywords: ["時短", "効率化", "業務改善", "生産性", "業務効率化"]
-
-- id: mascot-23
-  theme: 中小企業のDX
-  original: "23.png"
-  y: 0.5
-  keywords: [dx, "中小企業", "デジタル化", "商店", "地域"]
-
-- id: mascot-24
-  theme: ライブ配信・オンライン研修
-  original: "24.png"
-  y: 0.5
-  keywords: ["配信", "ライブ", "オンライン", "研修", webrtc]
-
-- id: mascot-25
-  theme: 社内ナレッジ共有
-  original: "25.png"
-  y: 0.5
-  keywords: ["ナレッジ", "社内情報", "共有", "文書管理", "社内FAQ"]
-
-- id: mascot-26
-  theme: 障害対応・トラブル復旧
-  original: "26.png"
-  y: 0.5
-  keywords: ["障害", "トラブル", "復旧", "緊急", "監視"]
-
-- id: mascot-27
-  theme: 最新技術ニュース
-  original: "27.png"
-  y: 0.5
-  keywords: [news, "ニュース", "発表", "リリース", "最新"]
-
-- id: mascot-28
-  theme: 補助金・コスト削減
-  original: "28.png"
-  y: 0.5
-  keywords: ["補助金", "コスト", "削減", "費用対効果", "予算"]
-
-- id: mascot-29
-  theme: 資格・学び直し
-  original: "29.png"
-  y: 0.5
-  keywords: ["資格", "学習", "試験", "勉強", "スキル"]
-
-- id: mascot-30
-  theme: 相談・信頼できる発注先
-  original: "30.png"
-  y: 0.5
-  keywords: ["相談", "発注", "信頼", "フリーランス", "パートナー"]
-
-- id: mascot-31
-  theme: 生成AIの社内ルール・ガイドライン
-  original: "31.png"
-  y: 0.5
-  keywords: ["ガイドライン", "ルール", "社内ルール", governance, "生成AI導入"]
-
-- id: mascot-32
-  theme: 個人情報・データ保護
-  original: "32.png"
-  y: 0.5
-  keywords: ["個人情報", "データ保護", privacy, "プライバシー", "漏えい"]
-
-- id: mascot-33
-  theme: バックアップ
-  original: "33.png"
-  y: 0.5
-  keywords: [backup, "バックアップ", "復元", "データ消失"]
-
-- id: mascot-34
-  theme: パスワード・二要素認証
-  original: "34.png"
-  y: 0.5
-  keywords: [password, mfa, "パスワード", "二要素認証", "多要素認証"]
-
-- id: mascot-35
-  theme: フィッシング詐欺対策
-  original: "35.png"
-  y: 0.5
-  keywords: [phishing, "フィッシング", "詐欺", "メール", "なりすまし"]
-
-- id: mascot-36
-  theme: ランサムウェア対策
-  original: "36.png"
-  y: 0.5
-  keywords: [ransomware, "ランサムウェア", "マルウェア", "感染", "被害"]
-
-- id: mascot-37
-  theme: 監視・アクセスログ
-  original: "37.png"
-  y: 0.5
-  keywords: [monitoring, log, "ログ", "監視", "アクセスログ"]
-
-- id: mascot-38
-  theme: API連携・システム連携
-  original: "38.png"
-  y: 0.5
-  keywords: [api, "連携", "システム連携", integration, "データ連携"]
-
-- id: mascot-39
-  theme: データ移行
-  original: "39.png"
-  y: 0.5
-  keywords: [migration, "データ移行", "移行", "移管"]
-
-- id: mascot-40
-  theme: 紙の書類のデジタル化・OCR
-  original: "40.png"
-  y: 0.5
-  keywords: [ocr, "紙", "ペーパーレス", "スキャン", "デジタル化"]
-
-- id: mascot-41
-  theme: 議事録の自動化・音声認識
-  original: "41.png"
-  y: 0.5
-  keywords: ["議事録", "音声認識", "文字起こし", "会議", transcription]
-
-- id: mascot-42
-  theme: 翻訳・多言語対応
-  original: "42.png"
-  y: 0.5
-  keywords: ["翻訳", "多言語", translation, "英語", "インバウンド"]
-
-- id: mascot-43
-  theme: LINE・チャット連携
-  original: "43.png"
-  y: 0.5
-  keywords: [line, "チャット", "メッセージ", "通知", slack]
-
-- id: mascot-44
-  theme: 予約システム
-  original: "44.png"
-  y: 0.5
-  keywords: ["予約", reservation, "予約システム", "受付", "店舗"]
-
-- id: mascot-45
-  theme: 勤怠・シフト管理
-  original: "45.png"
-  y: 0.5
-  keywords: ["勤怠", "シフト", "勤務", "労務", "スケジュール"]
-
-- id: mascot-46
-  theme: 請求書・経理の自動化
-  original: "46.png"
-  y: 0.5
-  keywords: ["請求書", "経理", "会計", invoice, "支払い"]
-
-- id: mascot-47
-  theme: 顧客管理・CRM
-  original: "47.png"
-  y: 0.5
-  keywords: [crm, "顧客管理", "顧客", "営業", "名簿"]
-
-- id: mascot-48
-  theme: SEO・Web集客
-  original: "48.png"
-  y: 0.5
-  keywords: [seo, "集客", "検索順位", "アクセス", "マーケティング"]
-
-- id: mascot-49
-  theme: Webサイトの表示速度
-  original: "49.png"
-  y: 0.5
-  keywords: [performance, "表示速度", "高速化", "core web vitals", "速度"]
-
-- id: mascot-50
-  theme: スマホ対応・レスポンシブ
-  original: "50.png"
-  y: 0.5
-  keywords: [responsive, "スマホ", "スマホ対応", "モバイル", "レスポンシブ"]
-
-- id: mascot-51
-  theme: 問い合わせフォーム・導線改善
-  original: "51.png"
-  y: 0.5
-  keywords: ["フォーム", "問い合わせ", "導線", cvr, "コンバージョン"]
-
-- id: mascot-52
-  theme: ファイル共有・クラウドストレージ
-  original: "52.png"
-  y: 0.5
-  keywords: ["ファイル共有", "共有", "ストレージ", "クラウド", "ドキュメント"]
-
-- id: mascot-53
-  theme: RPA・定型作業の自動化
-  original: "53.png"
-  y: 0.5
-  keywords: [rpa, "定型作業", "自動化", "クリック", "繰り返し"]
-
-- id: mascot-54
-  theme: 社内でのプログラミング・内製化
-  original: "54.png"
-  y: 0.5
-  keywords: ["内製化", "プログラミング", "研修", "教育", "学習"]
-
-- id: mascot-55
-  theme: ノーコード・ローコード
-  original: "55.png"
-  y: 0.5
-  keywords: [nocode, "ノーコード", "ローコード", "アプリ", "業務アプリ"]
-
-- id: mascot-56
-  theme: Pythonで業務自動化
-  original: "56.png"
-  y: 0.5
-  keywords: [python, "スクリプト", "自動化", "業務効率化", pandas]
-
-- id: mascot-57
-  theme: データベース設計
-  original: "57.png"
-  y: 0.5
-  keywords: [database, "データベース", db, postgresql, mysql]
-
-- id: mascot-58
-  theme: ベクトル検索・埋め込み
-  original: "58.png"
-  y: 0.5
-  keywords: [embedding, vector, "ベクトル", "類似検索", "意味検索"]
-
-- id: mascot-59
-  theme: LLMのコスト最適化
-  original: "59.png"
-  y: 0.5
-  keywords: ["コスト", "トークン", token, "料金", llm]
-
-- id: mascot-60
-  theme: AIへの攻撃・プロンプトインジェクション対策
-  original: "60.png"
-  y: 0.5
-  keywords: ["prompt injection", "プロンプトインジェクション", "aiセキュリティ", "攻撃", "安全"]
-
-- id: mascot-61
-  theme: AIモデルの選び方
-  original: "61.png"
-  y: 0.5
-  keywords: ["モデル", model, llm, "選び方", "比較"]
-
-- id: mascot-62
-  theme: 画像・音声も扱うマルチモーダルAI
-  original: "62.png"
-  y: 0.5
-  keywords: [multimodal, "マルチモーダル", "画像認識", "音声", ai]
-
-- id: mascot-63
-  theme: 画像生成AIの活用
-  original: "63.png"
-  y: 0.5
-  keywords: ["画像生成", "生成ai", "デザイン", "クリエイティブ", "イラスト"]
-
-- id: mascot-64
-  theme: AI利用のリスク確認
-  original: "64.png"
-  y: 0.5
-  keywords: ["リスク", "確認", "注意点", "チェック", "安全"]
-
-- id: mascot-65
-  theme: 小さく始めるPoC
-  original: "65.png"
-  y: 0.5
-  keywords: [poc, "検証", "スモールスタート", "試験導入", "導入"]
-
-- id: mascot-66
-  theme: AI研修・社内勉強会
-  original: "66.png"
-  y: 0.5
-  keywords: ["研修", "勉強会", "教育", "ai研修", "リテラシー"]
-
-- id: mascot-67
-  theme: 業務フローの見直し
-  original: "67.png"
-  y: 0.5
-  keywords: ["業務フロー", "業務改善", "フロー", "見直し", "効率化"]
-
-- id: mascot-68
-  theme: ペーパーレス化
-  original: "68.png"
-  y: 0.5
-  keywords: ["ペーパーレス", "紙", "電子化", "書類", "押印"]
-
-- id: mascot-69
-  theme: テレワーク・リモートワーク
-  original: "69.png"
-  y: 0.5
-  keywords: ["テレワーク", "リモート", "在宅", "リモートワーク", "働き方"]
-
-- id: mascot-70
-  theme: 社内のセキュリティ教育
-  original: "70.png"
-  y: 0.5
-  keywords: ["セキュリティ教育", "研修", "訓練", "標的型", "意識"]
-
-- id: mascot-71
-  theme: IT資産・PC管理
-  original: "71.png"
-  y: 0.5
-  keywords: ["it資産", pc, "端末", "管理", "ライセンス"]
-
-- id: mascot-72
-  theme: ネットワーク・Wi-Fi
-  original: "72.png"
-  y: 0.5
-  keywords: [network, "ネットワーク", wifi, "通信", "ルーター"]
-
-- id: mascot-73
-  theme: スマホアプリ開発
-  original: "73.png"
-  y: 0.5
-  keywords: ["アプリ", "スマホアプリ", ios, android, "アプリ開発"]
-
-- id: mascot-74
-  theme: Webアプリ開発
-  original: "74.png"
-  y: 0.5
-  keywords: ["webアプリ", "開発", "システム開発", "フロントエンド", "バックエンド"]
-
-- id: mascot-75
-  theme: 保守・運用
-  original: "75.png"
-  y: 0.5
-  keywords: ["保守", "運用", "メンテナンス", "更新", "監視"]
-
-- id: mascot-76
-  theme: 古いシステムの刷新
-  original: "76.png"
-  y: 0.5
-  keywords: ["刷新", "リプレース", "老朽化", "モダナイズ", "移行"]
-
-- id: mascot-77
-  theme: 要件定義・ヒアリング
-  original: "77.png"
-  y: 0.5
-  keywords: ["要件定義", "ヒアリング", "要望", "仕様", "打ち合わせ"]
-
-- id: mascot-78
-  theme: プロジェクト管理
-  original: "78.png"
-  y: 0.5
-  keywords: ["プロジェクト管理", "進行管理", "スケジュール", "マイルストーン", pm]
-
-- id: mascot-79
-  theme: 外注先・開発会社の選び方
-  original: "79.png"
-  y: 0.5
-  keywords: ["外注", "発注先", "選び方", "開発会社", "比較"]
-
-- id: mascot-80
-  theme: 年度計画・新年の目標
-  original: "80.png"
-  y: 0.5
-  keywords: ["計画", "目標", "新年", "年度", "ロードマップ"]
-
-- id: mascot-81
-  theme: 年末の振り返り・大掃除
-  original: "81.png"
-  y: 0.5
-  keywords: ["振り返り", "年末", "大掃除", "改善", "整理"]
-
-- id: mascot-82
-  theme: イベント集客・キャンペーン
-  original: "82.png"
-  y: 0.5
-  keywords: ["イベント", "集客", "キャンペーン", "告知", "夏"]
-
-- id: mascot-83
-  theme: 新人・オンボーディング
-  original: "83.png"
-  y: 0.5
-  keywords: ["オンボーディング", "新人", "新入社員", "教育", "引き継ぎ"]
-
-- id: mascot-84
-  theme: フリーランスの働き方
-  original: "84.png"
-  y: 0.5
-  keywords: ["フリーランス", "働き方", "独立", "個人事業", "仕事"]
-
-- id: mascot-85
-  theme: 成果・導入事例
-  original: "85.png"
-  y: 0.5
-  keywords: ["事例", "成果", "実績", "導入事例", "効果"]
+# scripts/note-release.mjs gives each new note post an image: first the ones used least so far (so
+# all 60 are used before any repeats), and among those the one whose keywords best match the
+# article (a keyword equal to one of its hashtags counts 3, one in its title 2). A `cover:` in
+# note-src/<slug>.md, or your own notes/<slug>.png or .jpg, always wins.
+# The older mascot-*.jpg and numbered images in this folder stay only because earlier posts use them.
+
+- id: yume-01
+  theme: バックアップの落とし穴
+  original: "4f1ca2e8-6569-49b4-a7fd-cb27819413c4.png"
+  keywords: ["バックアップ", "復旧", "データ", "失敗談", "教訓"]
+
+- id: yume-02
+  theme: 1行のミスが連鎖する
+  original: "One Key, a Citywide Domino Effect-1.png"
+  keywords: ["ヒューマンエラー", "障害", "コマンド", "連鎖", "教訓"]
+
+- id: yume-03
+  theme: 全員に送ってしまった
+  original: "Paper airplanes flood the office-2.png"
+  keywords: ["メール", "誤送信", "確認", "ヒューマンエラー", "仕事術"]
+
+- id: yume-04
+  theme: 上書き保存の悲劇
+  original: "The Glowing Folder Dilemma-4.png"
+  keywords: ["上書き", "ファイル", "保存", "バージョン管理", "失敗談"]
+
+- id: yume-05
+  theme: 見積もりが甘かった
+  original: "The iceberg cake surprise-3.png"
+  keywords: ["見積もり", "予算", "見込み違い", "プロジェクト", "教訓"]
+
+- id: yume-06
+  theme: 想定外のアクセス集中
+  original: "Friendly crowd squeezes through the shop door-5.png"
+  keywords: ["アクセス集中", "サーバー", "障害", "キャンペーン", "教訓"]
+
+- id: yume-07
+  theme: パスワードの使い回し
+  original: "The Key to Every Door-6.png"
+  keywords: ["パスワード", "セキュリティ", "不正ログイン", "情報漏えい", "教訓"]
+
+- id: yume-08
+  theme: 怪しいメールのクリック
+  original: "Hooked by a glowing envelope-7.png"
+  keywords: ["フィッシング", "詐欺メール", "セキュリティ", "注意", "教訓"]
+
+- id: yume-09
+  theme: 引き継ぎがなかった
+  original: "The Drawer’s Tangled Office Mystery-9.png"
+  keywords: ["引き継ぎ", "属人化", "退職", "業務", "教訓"]
+
+- id: yume-10
+  theme: 小さな警告を無視した
+  original: "Coffee, Smoke Signals, and a Waving Plant-11.png"
+  keywords: ["警告", "予兆", "放置", "障害", "教訓"]
+
+- id: yume-11
+  theme: 作りすぎた機能
+  original: "The Many-Armed Toaster-13.png"
+  keywords: ["機能過多", "要件定義", "開発", "優先順位", "失敗談"]
+
+- id: yume-12
+  theme: 期限ギリギリ
+  original: "Office Relay and the Rolling Hourglass-8.png"
+  keywords: ["締め切り", "スケジュール", "遅延", "計画", "教訓"]
+
+- id: yume-13
+  theme: 本番環境で試してしまった
+  original: "Sauce Mishap at the Dinner Table-10.png"
+  keywords: ["本番環境", "テスト", "確認不足", "開発", "失敗談"]
+
+- id: yume-14
+  theme: 失敗を隠さず共有する
+  original: "Cracked teacup and paper bird-12.png"
+  keywords: ["振り返り", "ポストモーテム", "共有", "チーム", "学び"]
+
+- id: yume-15
+  theme: 転んでも立ち上がる
+  original: "Banana Peel Ballet in the Plaza-14.png"
+  keywords: ["挑戦", "再起", "失敗", "成長", "教訓"]
+
+- id: yume-16
+  theme: 新しいAIが登場
+  original: "Bowing robot pops from a café laptop-16.png"
+  keywords: ["生成AI", "新機能", "リリース", "ニュース", "AI"]
+
+- id: yume-17
+  theme: AIに仕事を頼む
+  original: "Desk spirit with paper bird-17.png"
+  keywords: ["ChatGPT", "AI活用", "業務効率化", "仕事術", "生成AI"]
+
+- id: yume-18
+  theme: AIのもっともらしい嘘
+  original: "Confident Robot Calls a Fish a Bird-19.png"
+  keywords: ["ハルシネーション", "誤回答", "AI", "確認", "注意"]
+
+- id: yume-19
+  theme: スマホの新機能
+  original: "Tiny Garden Grows From a Smartphone-21.png"
+  keywords: ["スマホ", "アップデート", "新機能", "アプリ", "ニュース"]
+
+- id: yume-20
+  theme: セキュリティ事件のニュース
+  original: "Cozy office, extra locks, disappointed raccoon-15.png"
+  keywords: ["セキュリティ", "サイバー攻撃", "情報漏えい", "ニュース", "対策"]
+
+- id: yume-21
+  theme: ルールが変わる
+  original: "Magical crossroads, here we go again-18.png"
+  keywords: ["法改正", "規制", "ルール", "制度", "ニュース"]
+
+- id: yume-22
+  theme: 話題に乗り遅れない
+  original: "Catching the Colorful Trolley-20.png"
+  keywords: ["トレンド", "話題", "最新", "ニュース", "IT"]
+
+- id: yume-23
+  theme: AIと一緒に書く
+  original: "The Writer and the Floating Pen-22.png"
+  keywords: ["文章作成", "AIライティング", "資料作成", "生成AI", "仕事術"]
+
+- id: yume-24
+  theme: 画像を作るAI
+  original: "Painter Surprised by Flying Butterflies-23.png"
+  keywords: ["画像生成", "クリエイティブ", "AI", "デザイン", "生成AI"]
+
+- id: yume-25
+  theme: 会議にAIが参加
+  original: "Robot Secretary at the Meeting-25.png"
+  keywords: ["議事録", "会議", "AI", "自動化", "業務効率化"]
+
+- id: yume-26
+  theme: クラウドの障害
+  original: "The Sleepy Cloud’s Town Square Nap-28.png"
+  keywords: ["クラウド", "障害", "サービス停止", "ニュース", "インフラ"]
+
+- id: yume-27
+  theme: 自動化の波
+  original: "Office surfers ride a paper wave-24.png"
+  keywords: ["自動化", "DX", "ロボット", "業務", "未来"]
+
+- id: yume-28
+  theme: 調査で分かった意外な数字
+  original: "Unveiling the giant cushion chart-26.png"
+  keywords: ["調査", "データ", "統計", "意外", "ニュース"]
+
+- id: yume-29
+  theme: アップデートを忘れずに
+  original: "Shiny Bricks for a Purring House-27.png"
+  keywords: ["アップデート", "更新", "脆弱性", "セキュリティ", "対策"]
+
+- id: yume-30
+  theme: 未来のオフィス
+  original: "Floating Chairs, Desk Plants, and Coffee-29.png"
+  keywords: ["未来", "働き方", "テクノロジー", "オフィス", "AI"]
+
+- id: yume-31
+  theme: その会議、メールでよかった
+  original: "Sleepy cats, eager presenter, paper bird-30.png"
+  keywords: ["会議", "あるある", "時間", "効率化", "仕事術"]
+
+- id: yume-32
+  theme: あの人しか分からないExcel
+  original: "The Key to the Spreadsheet Treasure-31.png"
+  keywords: ["Excel", "属人化", "あるある", "業務", "引き継ぎ"]
+
+- id: yume-33
+  theme: パスワードを忘れた
+  original: "Tiny Door, Giant Key Ring-34.png"
+  keywords: ["パスワード", "ログイン", "あるある", "忘れる", "セキュリティ"]
+
+- id: yume-34
+  theme: 最新版はどれ？
+  original: "Searching for the Real Final Folder-35.png"
+  keywords: ["ファイル管理", "最新版", "あるある", "共有フォルダ", "整理"]
+
+- id: yume-35
+  theme: 印刷してハンコ
+  original: "A Paper’s Long Office Journey-38.png"
+  keywords: ["紙", "ハンコ", "承認", "あるある", "ペーパーレス"]
+
+- id: yume-36
+  theme: 終わらない受信トレイ
+  original: "Bailing out an envelope waterfall-32.png"
+  keywords: ["メール", "受信トレイ", "あるある", "忙しい", "仕事術"]
+
+- id: yume-37
+  theme: 急なパソコンの更新
+  original: "Pleading with a pajama-clad laptop-33.png"
+  keywords: ["パソコン", "再起動", "アップデート", "あるある", "締め切り"]
+
+- id: yume-38
+  theme: 聞こえてますか？
+  original: "When the cat mutes the meeting-36.png"
+  keywords: ["オンライン会議", "リモートワーク", "あるある", "ミュート", "在宅勤務"]
+
+- id: yume-39
+  theme: 机の上が書類の山
+  original: "Paperwork Mountain Expedition-37.png"
+  keywords: ["書類", "整理", "あるある", "デスク", "ペーパーレス"]
+
+- id: yume-40
+  theme: 同じ質問に何度も答える
+  original: "Surrounded by Questions-39.png"
+  keywords: ["問い合わせ", "よくある質問", "あるある", "社内対応", "FAQ"]
+
+- id: yume-41
+  theme: 月末の追い込み
+  original: "Office Team Slides Into Invoice Ball Pit-41.png"
+  keywords: ["月末", "締め", "経理", "あるある", "忙しい"]
+
+- id: yume-42
+  theme: 手作業の転記
+  original: "A Wheelbarrow of Numbers Crosses the Stream-44.png"
+  keywords: ["転記", "手作業", "入力", "あるある", "自動化"]
+
+- id: yume-43
+  theme: とりあえずAIに聞いてみた
+  original: "The Crystal Ball’s Endless Scroll-40.png"
+  keywords: ["AI", "質問", "あるある", "ChatGPT", "使い方"]
+
+- id: yume-44
+  theme: 新しいツールを入れたのに
+  original: "Lonely Robot Among Old Typewriters-42.png"
+  keywords: ["ツール導入", "定着", "あるある", "DX", "社内"]
+
+- id: yume-45
+  theme: 金曜の夕方の依頼
+  original: "Sunset departure interrupted by a paper plane-43.png"
+  keywords: ["急ぎの依頼", "金曜日", "残業", "あるある", "仕事"]
+
+- id: yume-46
+  theme: 仕事が半分の時間で終わった
+  original: "Clocked Out With a Kite-45.png"
+  keywords: ["時短", "業務改善", "成果", "体験談", "効率化"]
+
+- id: yume-47
+  theme: Before / After
+  original: "From Desk Chaos to Calm-46.png"
+  keywords: ["改善", "ビフォーアフター", "業務", "成果", "体験談"]
+
+- id: yume-48
+  theme: 小さく始めてみた
+  original: "Seedling Dreams in a Coffee Mug-47.png"
+  keywords: ["スモールスタート", "挑戦", "始め方", "体験談", "DX"]
+
+- id: yume-49
+  theme: チームで乗り越えた
+  original: "Teamwork reaches the glowing lightbulb-49.png"
+  keywords: ["チーム", "協力", "乗り越える", "体験談", "プロジェクト"]
+
+- id: yume-50
+  theme: ひらめいた瞬間
+  original: "A Sky of Bright Ideas-51.png"
+  keywords: ["アイデア", "ひらめき", "解決", "体験談", "発想"]
+
+- id: yume-51
+  theme: 現場の声を聞いた
+  original: "The giant ear trumpet meeting-53.png"
+  keywords: ["ヒアリング", "現場", "改善", "体験談", "声"]
+
+- id: yume-52
+  theme: 古いシステムを引き継いだ
+  original: "Attic Explorer Meets a Purring Machine-55.png"
+  keywords: ["レガシー", "引き継ぎ", "古いシステム", "体験談", "保守"]
+
+- id: yume-53
+  theme: 地道な改善の積み重ね
+  original: "Wooden block staircase to the sky-48.png"
+  keywords: ["継続", "改善", "積み重ね", "体験談", "習慣"]
+
+- id: yume-54
+  theme: 使ってもらえる仕組み
+  original: "First Tablet Tap, Tiny Celebration-50.png"
+  keywords: ["定着", "使いやすさ", "現場", "体験談", "導入"]
+
+- id: yume-55
+  theme: やってみて分かったこと
+  original: "Sunrise traveler and the sketched journey-52.png"
+  keywords: ["学び", "気づき", "体験談", "振り返り", "実践"]
+
+- id: yume-56
+  theme: 考え方を変えてみる
+  original: "Coworkers marvel at an upside-down desk-54.png"
+  keywords: ["発想の転換", "考え方", "視点", "学び", "仕事術"]
+
+- id: yume-57
+  theme: 知識の図書館
+  original: "Books Take Flight in a Cozy Library-56.png"
+  keywords: ["学び", "勉強", "知識", "読書", "情報"]
+
+- id: yume-58
+  theme: 迷ったときの道しるべ
+  original: "Lantern, footprints, and forest friends-57.png"
+  keywords: ["判断", "選び方", "迷い", "ヒント", "仕事術"]
+
+- id: yume-59
+  theme: 一歩ずつ前へ
+  original: "Dawn Crossing on Glowing Stepping Stones-58.png"
+  keywords: ["成長", "前進", "継続", "挑戦", "学び"]
+
+- id: yume-60
+  theme: ひと休みも大事
+  original: "Office hammock nap with leafy fans-59.png"
+  keywords: ["休憩", "働き方", "リフレッシュ", "健康", "仕事術"]
