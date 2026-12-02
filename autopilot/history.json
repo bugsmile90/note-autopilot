@@ -872,5 +872,25 @@
       "web_search_requests": 3
     },
     "cost_usd": 0.44
+  },
+  {
+    "date": "2026-12-04 12:00",
+    "pillar": "lessons",
+    "written_at": "2026-12-02T15:35:30.637Z",
+    "slug": "cloudflare-outage-small-change-lesson",
+    "title": "ネットが世界規模で止まった日、原因は「いつもの設定変更」だった話",
+    "service": "quality",
+    "status": "scheduled",
+    "fact_check_warnings": 0,
+    "file": "note-src/cloudflare-outage-small-change-lesson.md",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "input_tokens": 42,
+      "output_tokens": 11088,
+      "cache_read_input_tokens": 158799,
+      "cache_creation_input_tokens": 80475,
+      "web_search_requests": 7
+    },
+    "cost_usd": 0.41
   }
 ]
