@@ -914,5 +914,25 @@
       "web_search_requests": 15
     },
     "cost_usd": 0.79
+  },
+  {
+    "date": "2026-12-05 12:00",
+    "pillar": "news",
+    "written_at": "2026-12-03T20:09:35.885Z",
+    "slug": "chatgpt-dots-plus-always-on-agent",
+    "title": "ChatGPTの「dots」がPlusに開放。先回りで動くAIに、任せていいこと・まだダメなこと",
+    "service": "ai-consulting",
+    "status": "scheduled",
+    "fact_check_warnings": 4,
+    "file": "note-src/chatgpt-dots-plus-always-on-agent.md",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "input_tokens": 48,
+      "output_tokens": 9005,
+      "cache_read_input_tokens": 203161,
+      "cache_creation_input_tokens": 83064,
+      "web_search_requests": 11
+    },
+    "cost_usd": 0.45
   }
 ]
