@@ -892,5 +892,27 @@
       "web_search_requests": 7
     },
     "cost_usd": 0.41
+  },
+  {
+    "date": "2026-12-05 12:00",
+    "pillar": "news",
+    "written_at": "2026-12-03T19:14:05.502Z",
+    "slug": "movable-type-urgent-vulnerability-checklist",
+    "title": "【保存版】Movable Typeに緊急の脆弱性、攻撃も確認。非エンジニアが今日聞く4つの質問",
+    "service": "quality",
+    "status": "failed",
+    "problems": [
+      "fact-check (self_claim, unsupported): 「私は普段、システムの弱点をどう見つけ、どう伝えるかを考える仕事をしています。」 — プロフィールにはセキュリティ強化の案件と情報処理安全確保支援士の資格があります。しかし、「普段、弱点の発見と伝え方を考える仕事」という説明は書かれていません。 Fix: 「私は認証・権限管理の改善など、セキュリティ強化の案件に携わった経験があります」など、プロフィールにある内容に書き換えてください。"
+    ],
+    "file": "note-src/movable-type-urgent-vulnerability-checklist.md",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "input_tokens": 82,
+      "output_tokens": 22042,
+      "cache_read_input_tokens": 445424,
+      "cache_creation_input_tokens": 131644,
+      "web_search_requests": 15
+    },
+    "cost_usd": 0.79
   }
 ]
