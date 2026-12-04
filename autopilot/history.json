@@ -1012,5 +1012,27 @@
       "web_search_requests": 8
     },
     "cost_usd": 0.41
+  },
+  {
+    "date": "2026-12-06 12:00",
+    "pillar": "news",
+    "written_at": "2026-12-04T21:13:34.651Z",
+    "slug": "instagram-unlabeled-ai-content-rule",
+    "title": "Instagramで「リアルなAI画像」はラベルなしだとおすすめ除外に。投稿する人が今週確認したい3つのこと",
+    "service": "ai-consulting",
+    "status": "failed",
+    "problems": [
+      "textlint (line 85): 箇条書き: \"である\"調 でなければなりません\n=> \"である\"調 であるべき箇所に、次の \"ですます\"調 の箇所があります: \"ます\"\nTotal:\nである  : 0\nですます: 1\n"
+    ],
+    "file": "note-src/instagram-unlabeled-ai-content-rule.md",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "input_tokens": 60,
+      "output_tokens": 13400,
+      "cache_read_input_tokens": 238319,
+      "cache_creation_input_tokens": 108617,
+      "web_search_requests": 11
+    },
+    "cost_usd": 0.56
   }
 ]
