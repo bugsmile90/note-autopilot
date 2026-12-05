@@ -1054,5 +1054,27 @@
       "web_search_requests": 16
     },
     "cost_usd": 0.52
+  },
+  {
+    "date": "2026-12-07 12:00",
+    "pillar": "lessons",
+    "written_at": "2026-12-05T02:25:04.144Z",
+    "slug": "knight-capital-one-server-lesson",
+    "title": "8台中1台の更新漏れで45分に4.6億ドル超を失った会社の話",
+    "service": "quality",
+    "status": "failed",
+    "problems": [
+      "fact-check (statistic, supported): 「きっかけになった受注は、わずか212件だったとされています。」 — SEC文書は、212件の親注文(顧客注文)が400万件超の約定を生んだと記載。 Fix: 出典リンクを併記してください。"
+    ],
+    "file": "note-src/knight-capital-one-server-lesson.md",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "input_tokens": 44,
+      "output_tokens": 15287,
+      "cache_read_input_tokens": 93954,
+      "cache_creation_input_tokens": 98162,
+      "web_search_requests": 2
+    },
+    "cost_usd": 0.44
   }
 ]
