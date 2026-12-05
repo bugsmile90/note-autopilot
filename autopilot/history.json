@@ -1076,5 +1076,25 @@
       "web_search_requests": 2
     },
     "cost_usd": 0.44
+  },
+  {
+    "date": "2026-12-07 12:00",
+    "pillar": "lessons",
+    "written_at": "2026-12-05T19:14:08.854Z",
+    "slug": "atlassian-2022-outage-delete-lessons",
+    "title": "883サイトが消え、775社に影響した日。Atlassianの公開報告書から学ぶ「消す作業」の守り方",
+    "service": "quality",
+    "status": "scheduled",
+    "fact_check_warnings": 0,
+    "file": "note-src/atlassian-2022-outage-delete-lessons.md",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "input_tokens": 60,
+      "output_tokens": 13282,
+      "cache_read_input_tokens": 291051,
+      "cache_creation_input_tokens": 81648,
+      "web_search_requests": 9
+    },
+    "cost_usd": 0.49
   }
 ]
