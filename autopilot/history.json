@@ -1118,5 +1118,25 @@
       "web_search_requests": 13
     },
     "cost_usd": 0.6
+  },
+  {
+    "date": "2026-12-08 12:00",
+    "pillar": "news",
+    "written_at": "2026-12-06T19:14:01.152Z",
+    "slug": "google-meet-capturing-badge-recording",
+    "title": "「この会議、録画されてる？」がひと目でわかる。Google Meetのバッジ変更と今週の確認",
+    "service": "ai-consulting",
+    "status": "scheduled",
+    "fact_check_warnings": 2,
+    "file": "note-src/google-meet-capturing-badge-recording.md",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "input_tokens": 54,
+      "output_tokens": 13396,
+      "cache_read_input_tokens": 259212,
+      "cache_creation_input_tokens": 82860,
+      "web_search_requests": 8
+    },
+    "cost_usd": 0.47
   }
 ]
