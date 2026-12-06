@@ -1096,5 +1096,27 @@
       "web_search_requests": 9
     },
     "cost_usd": 0.49
+  },
+  {
+    "date": "2026-12-08 12:00",
+    "pillar": "news",
+    "written_at": "2026-12-06T02:21:48.455Z",
+    "slug": "gemini-4-neon-carbon-hydrogen-guide",
+    "title": "Geminiに「Carbon・Neon・Hydrogen」の3兄弟。結局どれを使えばいい？",
+    "service": "ai-consulting",
+    "status": "failed",
+    "problems": [
+      "fact-check (self_claim, unsupported): 「私も、新しいモデルが出るたびに、自分の目で確かめることを大切にしています。」 — プロフィールには、新モデルのたびに検証しているという記述がありません。 Fix: 「私なら、新しいモデルが出たら自分の仕事で小さく試して確かめます。」のように、行動の宣言として書き換えてください。"
+    ],
+    "file": "note-src/gemini-4-neon-carbon-hydrogen-guide.md",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "input_tokens": 62,
+      "output_tokens": 15000,
+      "cache_read_input_tokens": 245869,
+      "cache_creation_input_tokens": 106316,
+      "web_search_requests": 13
+    },
+    "cost_usd": 0.6
   }
 ]
