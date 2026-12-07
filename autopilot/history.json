@@ -1164,5 +1164,25 @@
       "web_search_requests": 0
     },
     "cost_usd": 0.35
+  },
+  {
+    "date": "2026-12-09 12:00",
+    "pillar": "lessons",
+    "written_at": "2026-12-07T21:13:45.839Z",
+    "slug": "pixar-toy-story-2-deleted-lessons",
+    "title": "映画の9割が消えた日。ピクサーを救ったのは「在宅の1台」だった話",
+    "service": "quality",
+    "status": "scheduled",
+    "fact_check_warnings": 1,
+    "file": "note-src/pixar-toy-story-2-deleted-lessons.md",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "input_tokens": 46,
+      "output_tokens": 11146,
+      "cache_read_input_tokens": 197302,
+      "cache_creation_input_tokens": 78102,
+      "web_search_requests": 8
+    },
+    "cost_usd": 0.43
   }
 ]
