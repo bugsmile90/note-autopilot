@@ -1184,5 +1184,25 @@
       "web_search_requests": 8
     },
     "cost_usd": 0.43
+  },
+  {
+    "date": "2026-12-10 12:00",
+    "pillar": "aruaru",
+    "written_at": "2026-12-08T06:25:40.522Z",
+    "slug": "ai-plausible-wrong-answers-check",
+    "title": "「それっぽいのに間違ってるAI回答」あるある。見抜く3つの質問を保存版に",
+    "service": "ai-consulting",
+    "status": "scheduled",
+    "fact_check_warnings": 0,
+    "file": "note-src/ai-plausible-wrong-answers-check.md",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "input_tokens": 28,
+      "output_tokens": 9744,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 87258,
+      "web_search_requests": 0
+    },
+    "cost_usd": 0.32
   }
 ]
