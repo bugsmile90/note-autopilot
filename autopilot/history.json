@@ -1226,5 +1226,25 @@
       "web_search_requests": 10
     },
     "cost_usd": 0.56
+  },
+  {
+    "date": "2026-12-11 12:00",
+    "pillar": "news",
+    "written_at": "2026-12-09T04:45:31.546Z",
+    "slug": "gmail-ai-inbox-workspace-business",
+    "title": "Gmailの「AI Inbox」がビジネス向けに。メールが溜まる人が知っておきたいこと",
+    "service": "ai-consulting",
+    "status": "scheduled",
+    "fact_check_warnings": 0,
+    "file": "note-src/gmail-ai-inbox-workspace-business.md",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "input_tokens": 52,
+      "output_tokens": 11731,
+      "cache_read_input_tokens": 248195,
+      "cache_creation_input_tokens": 79523,
+      "web_search_requests": 11
+    },
+    "cost_usd": 0.48
   }
 ]
