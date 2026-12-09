@@ -1204,5 +1204,27 @@
       "web_search_requests": 0
     },
     "cost_usd": 0.32
+  },
+  {
+    "date": "2026-12-11 12:00",
+    "pillar": "news",
+    "written_at": "2026-12-09T04:04:46.319Z",
+    "slug": "claude-cryptography-usage-policy-update",
+    "title": "AIが「暗号破り」を禁止された日。ふだんの仕事に影響は？",
+    "service": "ai-consulting",
+    "status": "failed",
+    "problems": [
+      "fact-check (title_overclaim, unsupported): 「ふつうの仕事にはほぼ影響しません。」 — 0.006%はOpusだけの見込みで、誤検知率は公表されていません。「ほぼ影響しない」は妥当な解釈ですが、公式が断言した内容ではありません。 Fix: 「公式の見込みでは影響は極めて小さいので、ふつうの仕事への影響は小さいと私は考えます」のように、数字が示す範囲に合わせて書いてください。"
+    ],
+    "file": "note-src/claude-cryptography-usage-policy-update.md",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "input_tokens": 58,
+      "output_tokens": 15402,
+      "cache_read_input_tokens": 216322,
+      "cache_creation_input_tokens": 105261,
+      "web_search_requests": 10
+    },
+    "cost_usd": 0.56
   }
 ]
