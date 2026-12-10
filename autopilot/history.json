@@ -1268,5 +1268,25 @@
       "web_search_requests": 8
     },
     "cost_usd": 0.51
+  },
+  {
+    "date": "2026-12-12 12:00",
+    "pillar": "lessons",
+    "written_at": "2026-12-10T08:49:33.833Z",
+    "slug": "google-cloud-blank-field-outage-lesson",
+    "title": "空欄1つで世界中の多くのサービスに障害が出た日。Googleの公開報告書に学ぶ「新機能の守り方」",
+    "service": "quality",
+    "status": "scheduled",
+    "fact_check_warnings": 0,
+    "file": "note-src/google-cloud-blank-field-outage-lesson.md",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "input_tokens": 60,
+      "output_tokens": 15752,
+      "cache_read_input_tokens": 228530,
+      "cache_creation_input_tokens": 103691,
+      "web_search_requests": 6
+    },
+    "cost_usd": 0.52
   }
 ]
