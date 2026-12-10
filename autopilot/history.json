@@ -1246,5 +1246,27 @@
       "web_search_requests": 11
     },
     "cost_usd": 0.48
+  },
+  {
+    "date": "2026-12-12 12:00",
+    "pillar": "lessons",
+    "written_at": "2026-12-10T08:14:48.230Z",
+    "slug": "toyota-maintenance-disk-lesson",
+    "title": "14工場28ラインが止まった日。トヨタの公表から学ぶ、「いつもの掃除作業」の守り方",
+    "service": "quality",
+    "status": "failed",
+    "problems": [
+      "fact-check (date_or_event, contradicted): 「2023年8月29日、トヨタの生産指示システムに不具合が起き、国内の工場が止まりました。」 — 不具合の発生は8月28日で、工場の稼働停止が8月29日です。記事は発生日を8月29日としており不正確です。 Fix: 2023年8月28日にシステムに不具合が起き、29日に国内工場の稼働が止まりました。"
+    ],
+    "file": "note-src/toyota-maintenance-disk-lesson.md",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "input_tokens": 52,
+      "output_tokens": 14290,
+      "cache_read_input_tokens": 172279,
+      "cache_creation_input_tokens": 102924,
+      "web_search_requests": 8
+    },
+    "cost_usd": 0.51
   }
 ]
