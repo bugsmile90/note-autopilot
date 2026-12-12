@@ -1308,5 +1308,25 @@
       "web_search_requests": 0
     },
     "cost_usd": 0.25
+  },
+  {
+    "date": "2026-12-14 12:00",
+    "pillar": "news",
+    "written_at": "2026-12-12T10:06:01.701Z",
+    "slug": "workspace-gemini-agent-office-guide",
+    "title": "PCを閉じても作業が続く？Google Workspaceの「Geminiエージェント」を事務職目線で整理",
+    "service": "ai-consulting",
+    "status": "scheduled",
+    "fact_check_warnings": 2,
+    "file": "note-src/workspace-gemini-agent-office-guide.md",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "input_tokens": 72,
+      "output_tokens": 17908,
+      "cache_read_input_tokens": 374054,
+      "cache_creation_input_tokens": 144179,
+      "web_search_requests": 22
+    },
+    "cost_usd": 0.83
   }
 ]
