@@ -1328,5 +1328,25 @@
       "web_search_requests": 22
     },
     "cost_usd": 0.83
+  },
+  {
+    "date": "2026-12-15 12:00",
+    "pillar": "news",
+    "written_at": "2026-12-13T07:57:19.168Z",
+    "slug": "ai-agent-password-signin-rules",
+    "title": "AIに「パスワードを預ける」時代？ChatGPTの新ログイン機能で、先に決めたい3つのルール",
+    "service": "ai-consulting",
+    "status": "scheduled",
+    "fact_check_warnings": 3,
+    "file": "note-src/ai-agent-password-signin-rules.md",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "input_tokens": 48,
+      "output_tokens": 11383,
+      "cache_read_input_tokens": 209183,
+      "cache_creation_input_tokens": 80537,
+      "web_search_requests": 13
+    },
+    "cost_usd": 0.49
   }
 ]
