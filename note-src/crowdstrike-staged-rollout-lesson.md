@@ -6,12 +6,8 @@ hashtags:
   - セキュリティ
   - IT初心者
   - DX
-status: failed
+published_at: 2026-12-24 12:00
 ---
-
-<!-- autopilot: not posted to note, these checks still failed:
-- fact-check (study_or_survey, supported): 「報告書の指摘の一つは、更新を**段階的に配信すべきだった**というものです。」 — RCAの再発防止策に、顧客による展開制御を含むテンプレートインスタンスの段階配信が挙げられています。
--->
 
 2024年7月19日、世界中のWindowsパソコンが次々と青い画面で止まりました。
 原因は、ある会社が配った「更新ファイル」でした。
@@ -59,7 +55,7 @@ status: failed
 その欠陥のせいで、問題のあるファイルが検証を通ってしまったと説明されています。
 
 もう一つ大きいのが「配り方」です。
-報告書の指摘の一つは、更新を**段階的に配信すべきだった**というものです。
+[報告書](https://www.crowdstrike.com/content/dam/crowdstrike/www/en-us/wp/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf)は再発防止策として、更新の**段階的な配信**を挙げています。
 
 つまり、確認の網に穴があった。
 さらに、その更新が全員に一度に届いた。

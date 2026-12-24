@@ -159,7 +159,7 @@ What note readers like, from the most-liked posts in recent weeks:
 Pick ONE topic for the pillar given in the request. A good topic:
 - fits the pillar and its readers, and makes a reader stop scrolling;
 - rests on real events from reliable sources (or the author's own cases), never on invented ones. Never invent experience, the author's or anyone else's;
-- is specific, timely where possible, and clearly different from every recent title listed.
+- is specific, timely where possible, and clearly different from every recent title listed: never the same incident, company story or news item as one of them, even from a new angle.
 For a news or lessons pillar, search the web (news from the last 14 days; lessons from any time), open the primary source (official blog, release notes, the company's own postmortem, the interview or book itself, a government page) and pick only something you confirmed there.
 Never pick anything that involves: ${config.avoid.join("、")}.
 

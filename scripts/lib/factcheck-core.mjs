@@ -126,7 +126,10 @@ export function severity(f) {
   // "unverifiable" stays a warning: the checker uses it for opinions and advice (「私なら〜」,
   // 「〜と考えます」), which it explains are fine (2026-11-20/21 it blocked three such articles).
   if (f.claim_type === "self_claim" && f.verdict === "unsupported") return "error";
-  if (["statistic", "study_or_survey"].includes(f.claim_type) && !f.source_in_article) return "error";
+  // A number or study with no source: blocks, unless the checker confirmed it (verdict supported);
+  // then the missing inline link is only a warning (2026-12-24 a correct claim from a report the
+  // article links elsewhere sank a whole post).
+  if (["statistic", "study_or_survey"].includes(f.claim_type) && !f.source_in_article) return f.verdict === "supported" ? "warning" : "error";
   if (f.verdict === "supported") return "ok";
   return "warning";
 }

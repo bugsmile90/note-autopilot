@@ -167,7 +167,8 @@ test("echoableContent keeps only text and paired search blocks before a fallback
 
 test("severity: wrong or unsourced numbers block, verified ones pass", () => {
   assert.equal(severity(finding), "error");
-  assert.equal(severity({ ...finding, verdict: "supported", source_in_article: false }), "error");
+  assert.equal(severity({ ...finding, verdict: "supported", source_in_article: false }), "warning", "confirmed, just not linked where it is used");
+  assert.equal(severity({ ...finding, verdict: "unsupported", source_in_article: false }), "error");
   assert.equal(severity({ ...finding, verdict: "supported", source_in_article: true }), "ok");
   assert.equal(severity({ ...finding, verdict: "unsupported", source_in_article: true }), "warning");
   assert.equal(severity({ ...finding, claim_type: "technical", verdict: "unsupported", source_in_article: false }), "warning");

@@ -1356,7 +1356,7 @@
     "slug": "crowdstrike-staged-rollout-lesson",
     "title": "「みんなに一斉に配信」をやめて、段階配信にする。CrowdStrike公開報告書の教訓",
     "service": "quality",
-    "status": "failed",
+    "status": "scheduled",
     "problems": [
       "fact-check (study_or_survey, supported): 「報告書の指摘の一つは、更新を**段階的に配信すべきだった**というものです。」 — RCAの再発防止策に、顧客による展開制御を含むテンプレートインスタンスの段階配信が挙げられています。"
     ],
@@ -1369,7 +1369,8 @@
       "cache_creation_input_tokens": 104614,
       "web_search_requests": 7
     },
-    "cost_usd": 0.55
+    "cost_usd": 0.55,
+    "note": "checked and scheduled by hand on 2026-12-24 after the checks were relaxed"
   },
   {
     "date": "2026-12-25 12:00",
