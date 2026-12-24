@@ -1348,5 +1348,55 @@
       "web_search_requests": 13
     },
     "cost_usd": 0.49
+  },
+  {
+    "date": "2026-12-24 12:00",
+    "pillar": "lessons",
+    "written_at": "2026-12-24T00:40:13.009Z",
+    "slug": "crowdstrike-staged-rollout-lesson",
+    "title": "「みんなに一斉に配信」をやめて、段階配信にする。CrowdStrike公開報告書の教訓",
+    "service": "quality",
+    "status": "failed",
+    "problems": [
+      "fact-check (study_or_survey, supported): 「報告書の指摘の一つは、更新を**段階的に配信すべきだった**というものです。」 — RCAの再発防止策に、顧客による展開制御を含むテンプレートインスタンスの段階配信が挙げられています。"
+    ],
+    "file": "note-src/crowdstrike-staged-rollout-lesson.md",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "input_tokens": 56,
+      "output_tokens": 17391,
+      "cache_read_input_tokens": 208380,
+      "cache_creation_input_tokens": 104614,
+      "web_search_requests": 7
+    },
+    "cost_usd": 0.55
+  },
+  {
+    "date": "2026-12-25 12:00",
+    "pillar": "lessons",
+    "written_at": "2026-12-24T00:40:13.009Z",
+    "slug": "gitlab-backup-restore-lesson",
+    "title": "定期バックアップ5種類が当てにならなかった日。GitLabの公開報告書から学ぶ「戻せるか」の確かめ方",
+    "service": "quality",
+    "status": "failed",
+    "problems": [
+      "textlint (line 60): 箇条書き: \"である\"調 でなければなりません\n=> \"である\"調 であるべき箇所に、次の \"ですます\"調 の箇所があります: \"です。\"\nTotal:\nである  : 0\nですます: 7\n",
+      "textlint (line 61): 箇条書き: \"である\"調 でなければなりません\n=> \"である\"調 であるべき箇所に、次の \"ですます\"調 の箇所があります: \"です。\"\nTotal:\nである  : 0\nですます: 7\n",
+      "textlint (line 91): 箇条書き: \"である\"調 でなければなりません\n=> \"である\"調 であるべき箇所に、次の \"ですます\"調 の箇所があります: \"です。\"\nTotal:\nである  : 0\nですます: 7\n",
+      "textlint (line 91): 箇条書き: \"である\"調 でなければなりません\n=> \"である\"調 であるべき箇所に、次の \"ですます\"調 の箇所があります: \"ます。\"\nTotal:\nである  : 0\nですます: 7\n",
+      "textlint (line 92): 箇条書き: \"である\"調 でなければなりません\n=> \"である\"調 であるべき箇所に、次の \"ですます\"調 の箇所があります: \"ます。\"\nTotal:\nである  : 0\nですます: 7\n",
+      "textlint (line 93): 箇条書き: \"である\"調 でなければなりません\n=> \"である\"調 であるべき箇所に、次の \"ですます\"調 の箇所があります: \"ます。\"\nTotal:\nである  : 0\nですます: 7\n",
+      "textlint (line 93): 箇条書き: \"である\"調 でなければなりません\n=> \"である\"調 であるべき箇所に、次の \"ですます\"調 の箇所があります: \"です。\"\nTotal:\nである  : 0\nですます: 7\n"
+    ],
+    "file": "note-src/gitlab-backup-restore-lesson.md",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "input_tokens": 44,
+      "output_tokens": 17798,
+      "cache_read_input_tokens": 104933,
+      "cache_creation_input_tokens": 99723,
+      "web_search_requests": 4
+    },
+    "cost_usd": 0.49
   }
 ]
