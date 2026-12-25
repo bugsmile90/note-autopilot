@@ -1439,5 +1439,25 @@
       "web_search_requests": 26
     },
     "cost_usd": 0.74
+  },
+  {
+    "date": "2026-12-27 12:00",
+    "pillar": "news",
+    "written_at": "2026-12-25T19:14:03.630Z",
+    "slug": "ai-news-check-five-questions",
+    "title": "【保存版】AIニュースに振り回されない。公式発表か噂かを見分ける5つの質問",
+    "service": "ai-consulting",
+    "status": "scheduled",
+    "fact_check_warnings": 1,
+    "file": "note-src/ai-news-check-five-questions.md",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "input_tokens": 28,
+      "output_tokens": 7482,
+      "cache_read_input_tokens": 69743,
+      "cache_creation_input_tokens": 65607,
+      "web_search_requests": 8
+    },
+    "cost_usd": 0.33
   }
 ]
