@@ -1459,5 +1459,25 @@
       "web_search_requests": 8
     },
     "cost_usd": 0.33
+  },
+  {
+    "date": "2026-12-28 12:00",
+    "pillar": "lessons",
+    "written_at": "2026-12-26T19:14:03.914Z",
+    "slug": "slack-first-workday-outage-lessons",
+    "title": "【保存版】仕事始めの朝、Slackが落ちた日。休み明けに備える5つの確認",
+    "service": "ai-consulting",
+    "status": "scheduled",
+    "fact_check_warnings": 0,
+    "file": "note-src/slack-first-workday-outage-lessons.md",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "input_tokens": 50,
+      "output_tokens": 8926,
+      "cache_read_input_tokens": 288623,
+      "cache_creation_input_tokens": 56338,
+      "web_search_requests": 7
+    },
+    "cost_usd": 0.36
   }
 ]
