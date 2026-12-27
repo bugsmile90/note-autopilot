@@ -1479,5 +1479,25 @@
       "web_search_requests": 7
     },
     "cost_usd": 0.36
+  },
+  {
+    "date": "2026-12-29 12:00",
+    "pillar": "aruaru",
+    "written_at": "2026-12-27T19:14:03.605Z",
+    "slug": "meeting-or-chat-three-line-memo",
+    "title": "【コピペOK】「この会議、チャットでよくない？」を減らす3行メモと、AIへの頼み方",
+    "service": "ai-consulting",
+    "status": "scheduled",
+    "fact_check_warnings": 2,
+    "file": "note-src/meeting-or-chat-three-line-memo.md",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "input_tokens": 12,
+      "output_tokens": 3520,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 40075,
+      "web_search_requests": 0
+    },
+    "cost_usd": 0.14
   }
 ]
