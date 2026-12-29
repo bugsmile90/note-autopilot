@@ -1519,5 +1519,25 @@
       "web_search_requests": 0
     },
     "cost_usd": 0.23
+  },
+  {
+    "date": "2026-12-31 12:00",
+    "pillar": "case-story",
+    "written_at": "2026-12-29T02:20:14.040Z",
+    "slug": "excel-manual-work-cut-75-percent",
+    "title": "Excel転記など定型データ処理の作業時間を約75%削減した話。ITが苦手な担当者でも使える画面にした理由",
+    "service": "system",
+    "status": "scheduled",
+    "fact_check_warnings": 0,
+    "file": "note-src/excel-manual-work-cut-75-percent.md",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "input_tokens": 28,
+      "output_tokens": 9973,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 86969,
+      "web_search_requests": 0
+    },
+    "cost_usd": 0.32
   }
 ]
