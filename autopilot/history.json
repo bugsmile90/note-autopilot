@@ -1559,5 +1559,25 @@
       "web_search_requests": 18
     },
     "cost_usd": 0.59
+  },
+  {
+    "date": "2027-01-02 12:00",
+    "pillar": "lessons",
+    "written_at": "2026-12-31T19:13:58.782Z",
+    "slug": "aws-s3-typo-outage-lessons",
+    "title": "たった1つの入力ミスで、多くのネットサービスが止まった。AWS公式報告に学ぶ「確認コマンド」の作り方",
+    "service": "quality",
+    "status": "scheduled",
+    "fact_check_warnings": 1,
+    "file": "note-src/aws-s3-typo-outage-lessons.md",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "input_tokens": 62,
+      "output_tokens": 15594,
+      "cache_read_input_tokens": 233025,
+      "cache_creation_input_tokens": 97663,
+      "web_search_requests": 6
+    },
+    "cost_usd": 0.51
   }
 ]
