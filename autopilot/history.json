@@ -1579,5 +1579,25 @@
       "web_search_requests": 6
     },
     "cost_usd": 0.51
+  },
+  {
+    "date": "2027-01-03 12:00",
+    "pillar": "lessons",
+    "written_at": "2027-01-01T19:13:57.397Z",
+    "slug": "nasa-mars-orbiter-unit-mixup-lesson",
+    "title": "たった「単位」の取り違えで探査機を失った話。NASA公式報告に学ぶ、引き継ぎ資料の確認術",
+    "service": "quality",
+    "status": "scheduled",
+    "fact_check_warnings": 2,
+    "file": "note-src/nasa-mars-orbiter-unit-mixup-lesson.md",
+    "model": "claude-sonnet-5-5",
+    "usage": {
+      "input_tokens": 30,
+      "output_tokens": 7440,
+      "cache_read_input_tokens": 116319,
+      "cache_creation_input_tokens": 49100,
+      "web_search_requests": 5
+    },
+    "cost_usd": 0.27
   }
 ]
